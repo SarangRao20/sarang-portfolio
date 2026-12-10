@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinServe NBFC — Sarang Rao</title>
+  <meta name="description" content="A conversational loan origination demo built around a graph you can inspect, from the first request to the decision.">
+  <meta name="theme-color" content="#171b16">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="FinServe NBFC — Sarang Rao">
+  <meta property="og:description" content="A conversational loan origination demo built around a graph you can inspect, from the first request to the decision.">
+  <meta property="og:url" content="https://sarangrao.vercel.app/work/nbfc.html">
+  <link rel="canonical" href="https://sarangrao.vercel.app/work/nbfc.html">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../editorial.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../site.js" defer></script>
+  <script src="../article.js" defer></script>
+</head>
+<body class="case-page case-nbfc">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="article-progress" aria-hidden="true"></div>
+  <div class="article-masthead">
+    <header class="site-header wrap">
+      <a class="wordmark" href="../" aria-label="Sarang Rao home"><span class="mark">SR</span><span>Sarang Rao</span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="../#projects">Work</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+      <a class="header-action" href="../assets/sarang-rao-resume.pdf" download>Résumé <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="article-hero wrap">
+      <div class="article-hero-copy">
+        <a class="backlink" href="../#projects">← All work</a>
+        <p class="eyebrow">TEAM PROJECT / MULTI-AGENT SYSTEM</p>
+        <h1 id="article-title">FinServe NBFC</h1>
+        <p class="article-lead">A conversational loan origination demo built around a graph you can inspect, from the first request to the decision.</p>
+        <div class="article-actions"><a class="pill" href="https://nbfc-inc.vercel.app/">Open demo <span aria-hidden="true">↗</span></a><a class="pill" href="https://github.com/SarangRao20/NBFC">Source code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="article-cover art-nbfc" aria-hidden="true"><div class="graph-sample">
+       <span class="graph-node graph-intake">Application</span><span class="graph-line"></span>
+       <span class="graph-split"><span class="graph-node">KYC</span><span class="graph-node">Fraud checks</span></span>
+       <span class="graph-line"></span><span class="graph-node graph-decision">Underwriting <b>↳</b></span>
+     </div><span class="art-caption">FINSERVE / APPLICATION FLOW</span></div>
+    </div>
+  </div>
+  <main id="main" class="article-grid wrap">
+    <aside class="article-aside">
+      <nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><a href="#why">Why we built it</a>
+        <a href="#architecture">How the application moves</a>
+        <a href="#problems">What went wrong along the way</a>
+        <a href="#use">Walk through the demo</a>
+        <a href="#lessons">What I took from it</a></nav>
+    </aside>
+    <article class="article-content" aria-labelledby="article-title">
+      <section class="article-section" id="why">
+        <h2>Why we built it</h2>
+<p>A loan application asks the same person to move between intake, document upload, identity checks, lender offers, and a decision. Each handoff can require the applicant to repeat information. We wanted a prototype that kept the conversation and the state of the application together, with enough explanation to follow a decision after the fact.</p>
+<p>I led the project team. We used a conversational React workspace to gather the request and show the forms, offers, and decisions alongside the chat. The project simulates external lender, identity, credit bureau, and payment integrations so the whole workflow can be exercised with sample data.</p>
+      </section>
+
+      <section class="article-section" id="architecture">
+        <h2>How the application moves</h2>
+<p><strong>React and FastAPI</strong> handle the conversation and the workspace. A single application session carries fields such as the requested amount, uploaded-document references, risk results, and decisions. MongoDB persists sessions and generated documents, and the project includes local mock fixtures for development.</p>
+<p><strong>LangGraph</strong> runs the workflow. A rule-based Python supervisor reads the state and records why it chose the next node. The intake agent helps extract the request. The document agent uses Gemini Vision for OCR and extraction, then KYC and fraud checks run in parallel and join before underwriting.</p>
+<p><strong>Underwriting</strong> evaluates eligibility and affordability with explicit rules. Depending on the input, it can approve terms, return for negotiation, or reject the request. The sanction service generates a PDF in memory and stores it in MongoDB, avoiding a dependency on local disk in the demo’s deployment.</p><div class="flow-lab" data-flow><h3>Trace a loan application</h3><p>Pick a fictional application to see how evidence changes the route.</p><div class="flow-ui" hidden></div><div class="flow-source-list">
+      <section data-scenario>
+        <h4>Complete application</h4>
+        <ol class="flow-source">
+        <li><h4>Intake</h4><p>A conversation captures the amount, purpose, and tenure. The supervisor loads or creates the application state.</p></li>
+        <li><h4>Read documents</h4><p>Gemini Vision extracts fields from sample identity and financial documents. The graph carries the structured data forward.</p></li>
+        <li><h4>Verify</h4><p>KYC and fraud checks run in parallel, then a join combines the results for the next decision.</p></li>
+        <li><h4>Underwrite</h4><p>Rules evaluate eligibility and affordability from application state. In this example both pass.</p></li>
+        <li><h4>Sanction</h4><p>The application receives approved terms and a sanction document. The demo simulates the surrounding lender and disbursement steps.</p></li>
+        </ol>
+      </section>
+      <section data-scenario>
+        <h4>Document mismatch</h4>
+        <ol class="flow-source">
+        <li><h4>Read documents</h4><p>The application has a name in its profile. The sample identity document returns a different name.</p></li>
+        <li><h4>Verify</h4><p>The verification step records the mismatch. The graph keeps the failed check as structured state.</p></li>
+        <li><h4>Correct</h4><p>The supervisor asks for corrected documents before moving the example forward. The failure stays visible in the trace.</p></li>
+        </ol>
+      </section>
+      <section data-scenario>
+        <h4>Affordability issue</h4>
+        <ol class="flow-source">
+        <li><h4>Verify</h4><p>The sample identity and fraud checks pass. The application carries existing repayment obligations.</p></li>
+        <li><h4>Underwrite</h4><p>Affordability rules flag the requested terms. The soft-reject path returns the application to the sales stage.</p></li>
+        <li><h4>Revise terms</h4><p>The example applicant can review a lower amount or different terms. A new outcome depends on the revised inputs.</p></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+      </section>
+
+      <section class="article-section" id="problems">
+        <h2>What went wrong along the way</h2>
+<h3>State drift across screens</h3>
+<p>Session restoration and offer selection had to agree about which application was active. Browser navigation could interrupt the conversation, and a late offer response could arrive after the selection had changed. We persisted conversation state and fixed the offer race so the visible terms stayed tied to the current session.</p>
+<h3>A graph can loop</h3>
+<p>Re-application and incomplete verification uncovered routing loops. The graph needed clear ownership of state and a defined path back for corrected input. We added trace events with per-node timing and a readable action log so a bad route could be traced to the condition that selected it.</p>
+<h3>The numbers had to agree</h3>
+<p>Even a demo loses credibility when an offer, a decision, and a PDF show different repayment numbers. We fixed the reducing-balance EMI calculation and rate formatting across views. We also moved generated PDFs into MongoDB so sessions could retrieve the same artifact after a refresh.</p>
+      </section>
+
+      <section class="article-section" id="use">
+        <h2>Walk through the demo</h2>
+<p>Open the hosted app and start a sample loan conversation. Use fictional details and sample documents for the exercise. Follow the offer panel, verification steps, and decision trace. Try the sample paths above first if you want to see how a mismatch or revised application changes the flow.</p>
+<h3>Run the repository locally</h3>
+<p>The backend uses Python and the frontend uses Node.js. Use the repository’s environment template. Set <code>MONGO_URI=mock</code> for local fixture storage, or configure MongoDB for persistence. The sales agent has a static response mode for local testing without a model key. Vision extraction requires the appropriate provider configuration.</p>
+<pre><code># Repository root
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python main.py
+
+# Separate terminal
+cd frontend
+npm install
+npm run dev</code></pre>
+<p><a href="https://github.com/SarangRao20/NBFC#getting-started">Read the setup and configuration guide ↗</a></p>
+      </section>
+
+      <section class="article-section" id="lessons">
+        <h2>What I took from it</h2>
+<p>Models helped with language and document extraction. A graph with explicit routing made it easier to inspect why an application moved, to test branches with sample fixtures, and to recover a session after a browser refresh.</p>
+<p>A good demo needs examples where the happy path changes. I’d test missing documents, repeated requests, and revised terms up front. I’d also keep the simulation boundaries visible in the UI so the reader can tell which systems a real deployment would still need to integrate.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="article-footer">
+    <div class="wrap">
+      <a href="../#projects">← All work</a>
+      <a href="battery.html"><span class="eyebrow">NEXT PROJECT</span><strong>Battery Charge Limiter <span aria-hidden="true">↗</span></strong></a>
+    </div>
+  </footer>
+</body>
+</html>

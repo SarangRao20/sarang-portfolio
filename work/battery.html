@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battery Charge Limiter — Sarang Rao</title>
+  <meta name="description" content="An HP Pavilion had a charge-control feature beneath the BIOS menus. I traced it to the embedded controller and built a utility around it.">
+  <meta name="theme-color" content="#171b16">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Battery Charge Limiter — Sarang Rao">
+  <meta property="og:description" content="An HP Pavilion had a charge-control feature beneath the BIOS menus. I traced it to the embedded controller and built a utility around it.">
+  <meta property="og:url" content="https://sarangrao.vercel.app/work/battery.html">
+  <link rel="canonical" href="https://sarangrao.vercel.app/work/battery.html">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../editorial.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../site.js" defer></script>
+  <script src="../article.js" defer></script>
+</head>
+<body class="case-page case-battery">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="article-progress" aria-hidden="true"></div>
+  <div class="article-masthead">
+    <header class="site-header wrap">
+      <a class="wordmark" href="../" aria-label="Sarang Rao home"><span class="mark">SR</span><span>Sarang Rao</span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="../#projects">Work</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+      <a class="header-action" href="../assets/sarang-rao-resume.pdf" download>Résumé <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="article-hero wrap">
+      <div class="article-hero-copy">
+        <a class="backlink" href="../#projects">← All work</a>
+        <p class="eyebrow">HARDWARE / REVERSE ENGINEERING</p>
+        <h1 id="article-title">Battery Charge Limiter</h1>
+        <p class="article-lead">An HP Pavilion had a charge-control feature beneath the BIOS menus. I traced it to the embedded controller and built a utility around it.</p>
+        <div class="article-actions"><a class="pill" href="https://github.com/SarangRao20/battery-charge-limiter">Source code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="article-cover art-battery"><img src="../assets/editorial/battery.webp" width="382" height="518" alt="The Battery Charge Limiter Windows dashboard"><span class="art-caption">WINDOWS DASHBOARD</span></div>
+    </div>
+  </div>
+  <main id="main" class="article-grid wrap">
+    <aside class="article-aside">
+      <nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><a href="#why">A missing setting</a>
+        <a href="#architecture">From charge level to firmware</a>
+        <a href="#problems">The hardware fought back</a>
+        <a href="#use">How to use the utility</a>
+        <a href="#lessons">What I learned from the controller</a></nav>
+    </aside>
+    <article class="article-content" aria-labelledby="article-title">
+      <section class="article-section" id="why">
+        <h2>A missing setting</h2>
+<p>I used my Pavilion plugged in most of the time. After seeing the battery health drop, I wanted a way to hold the charge below full. The firmware UI on my model had no charge-limit setting, which made me wonder whether the controller could already do it.</p>
+<p>I inspected the firmware’s ACPI tables, identified the path to the charge-control behavior, and validated the result on my own machine. The project grew into two implementations for the same job, with a Windows tray app and an Arch Linux service.</p>
+      </section>
+
+      <section class="article-section" id="architecture">
+        <h2>From charge level to firmware</h2>
+<p>The application reads battery percentage and power state, chooses whether to allow charging, and asks the laptop’s embedded controller to enforce the choice. The controller owns the actual hardware behavior. The Windows version accesses it through a driver, while the Arch version uses an ACPI/WMI interface.</p>
+<p>The policy uses two thresholds. At or above 80%, it holds charging. At or below 75%, it allows charging again. Between the two, it keeps the previous decision. That gap is hysteresis, and it keeps the controller from flipping modes whenever the reported level moves by one point.</p>
+<div class="architecture-strip"><span>Read battery state</span><span>Apply 75–80% policy</span><span>Embedded controller</span></div>
+<div class="battery-lab" data-battery>
+  <h3>Test the charge window</h3>
+  <p>Raise the simulated battery level to 80%, then bring it down slowly. Watch when the charge state changes.</p>
+  <div class="battery-ui" hidden>
+    <div class="battery-display">
+      <div class="battery-gauge" aria-hidden="true"><span data-battery-fill></span></div>
+      <output data-level for="battery-level">74%</output>
+    </div>
+    <label for="battery-level">Simulated battery level</label>
+    <input id="battery-level" type="range" min="0" max="100" step="1" value="74">
+    <div class="battery-scale" aria-hidden="true"><span>0%</span><span>Resume ≤75%</span><span>Hold ≥80%</span><span>100%</span></div>
+    <div class="lab-controls">
+      <button type="button" data-level-set="81">Set 81%</button>
+      <button type="button" data-level-set="77">Set 77%</button>
+      <button type="button" data-level-set="74">Set 74%</button>
+      <label><input type="checkbox" data-ac checked> Charger connected</label>
+    </div>
+    <p class="lab-status" data-battery-state aria-live="polite">Charging</p>
+  </div>
+</div>
+      </section>
+
+      <section class="article-section" id="problems">
+        <h2>The hardware fought back</h2>
+<h3>The state would reset</h3>
+<p>On the Pavilion, the Windows path could show a successful write and still lose that state seconds later. I had to watch the readback over time and have the daemon reapply the intended state. The Linux ACPI route was more stable in testing, so it could poll at a much slower interval.</p>
+<h3>The interface differs by platform</h3>
+<p>Windows needed a privilege and driver setup alongside the tray UI. The tray component also needed the correct PowerShell threading mode before it could display reliably. On Arch, a small Python daemon under systemd made it easier to inspect behavior through service logs.</p>
+<h3>Hardware compatibility is specific</h3>
+<p>I verified the behavior on the HP Pavilion 15-eg3081TU with Windows 11 and Arch Linux. Controller addresses and values can differ across models, even within a vendor. The project’s documentation records the tested device and the platform-specific paths.</p>
+      </section>
+
+      <section class="article-section" id="use">
+        <h2>How to use the utility</h2>
+<p>Start by checking the exact laptop model against the upstream documentation. For the documented Windows setup, the installer configures the background daemon and tray app. The tray shows whether charging is allowed or held. For the documented Arch setup, the package installs a systemd service and the service logs show the controller state.</p>
+<p>Use the platform guide for prerequisites, status checks, and uninstall instructions. After setup, observe both ends of the charge window with the charger connected and compare the app or service status with the operating system’s battery reading.</p>
+<ul>
+  <li><a href="https://github.com/SarangRao20/battery-charge-limiter/blob/master/windows/GUIDE.md">Windows setup and troubleshooting ↗</a></li>
+  <li><a href="https://github.com/SarangRao20/battery-charge-limiter/blob/master/arch/GUIDE.md">Arch Linux setup and troubleshooting ↗</a></li>
+</ul>
+      </section>
+
+      <section class="article-section" id="lessons">
+        <h2>What I learned from the controller</h2>
+<p>The first convincing test was a change in charging behavior that stayed visible alongside the controller readback. That taught me to design tests around the device’s observed state and to check what happens over time, after a reboot, and as the percentage moves across both thresholds.</p>
+<p>The charge policy is small enough to explain in one paragraph. Most of the engineering was understanding the hardware boundary, working around firmware resets, and turning a manual experiment into something I could observe and maintain on both platforms.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="article-footer">
+    <div class="wrap">
+      <a href="../#projects">← All work</a>
+      <a href="first-principles.html"><span class="eyebrow">NEXT PROJECT</span><strong>First Principles <span aria-hidden="true">↗</span></strong></a>
+    </div>
+  </footer>
+</body>
+</html>
