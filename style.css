@@ -339,64 +339,73 @@ a { color: inherit; }
 .spec-line { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; line-height: 1.35; }
 .spec-line-meta { font-size: 0.66rem; font-weight: 400; letter-spacing: 0.06em; color: var(--ink-mute); white-space: nowrap; }
 
-/* Illustrated portrait */
-.hero-photo-wrap { position: relative; }
-.hero-photo {
+/* The cutout and its background are part of the hero composition. */
+.hero-portrait-wrap {
+    width: min(100%, 30rem);
+    position: relative;
+    isolation: isolate;
+    justify-self: end;
+    margin-top: clamp(-13rem, -13vw, -7rem);
+}
+.hero-portrait-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -8% -3% 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 51% 45%, var(--blue-soft), transparent 71%);
+}
+.hero-portrait {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 4.9;
-    overflow: hidden;
-    border: 1px solid var(--line-strong);
-    transition: transform 0.25s ease;
+    aspect-ratio: 1;
+    transform: translate(
+        calc(var(--gaze-x, 0) * 4px),
+        calc(var(--gaze-y, 0) * 3px)
+    );
+    transition: transform .25s ease-out;
 }
-.hero-photo > img {
+.hero-portrait > img {
     width: 100%;
-    height: 100%;
-    object-fit: fill;
+    height: auto;
+    mask-image: linear-gradient(#000 78%, transparent 99%);
 }
 
-/* Masks are aligned with the painted whites of the eyes. */
+/* Clip the moving irises to the illustrated eyelids. */
 .portrait-eye {
     position: absolute;
-    width: 6.9%;
-    height: 1.64%;
+    width: 5.95%;
+    height: 1.6%;
     pointer-events: none;
 }
 .portrait-eye-left {
-    left: 41.12%;
-    top: 26.86%;
-    clip-path: polygon(1% 45%, 12% 29%, 28% 9%, 41% 1%, 58% 3%, 72% 17%, 84% 42%, 98% 77%, 83% 85%, 67% 96%, 48% 99%, 30% 93%, 13% 73%);
+    left: 41.4%;
+    top: 28.72%;
+    clip-path: polygon(0% 50%, 19% 23%, 39% 3%, 56% 2%, 72% 19%, 87% 48%, 99% 81%, 78% 86%, 55% 99%, 30% 90%, 12% 71%);
 }
 .portrait-eye-right {
-    left: 54.65%;
-    top: 27.09%;
-    clip-path: polygon(1% 74%, 14% 49%, 25% 24%, 41% 6%, 55% 1%, 69% 6%, 85% 26%, 98% 55%, 86% 74%, 68% 92%, 49% 98%, 27% 92%, 12% 84%);
+    left: 54%;
+    top: 28.77%;
+    clip-path: polygon(0% 89%, 17% 60%, 36% 26%, 53% 9%, 69% 3%, 85% 17%, 99% 53%, 88% 75%, 65% 97%, 49% 99%, 25% 91%, 11% 86%);
 }
 .portrait-eye > span {
     position: absolute;
-    top: 47%;
+    top: 46%;
     left: 50%;
-    width: 38%;
+    width: 32%;
     aspect-ratio: 1;
     border-radius: 50%;
     background:
-        radial-gradient(circle at 35% 33%, #ffeccc 0 7%, transparent 9%),
-        radial-gradient(circle, #211913 0 39%, #553722 45%, #825433 63%, #3d281b 81%);
+        radial-gradient(circle at 36% 28%, #eac8a6 0 5%, transparent 9%),
+        radial-gradient(circle, #282018 0 43%, #583a28 51%, #6d4830 67%, #3a2b23 82%);
     transform: translate(
-        calc(-50% + var(--gaze-x, 0) * 77%),
-        calc(-50% + var(--gaze-y, 0) * 31%)
+        calc(-50% + var(--gaze-x, 0) * 36%),
+        calc(-50% + var(--gaze-y, 0) * 18%)
     );
-    transition: transform .12s ease-out;
+    transition: transform .17s ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
-    .hero-photo, .portrait-eye > span { transition: none; }
-}
-.photo-caption {
-    display: block;
-    margin-top: 0.6rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--ink-mute);
+    .hero-portrait, .portrait-eye > span { transition: none; }
 }
 
 .hero-actions {
@@ -423,10 +432,21 @@ a { color: inherit; }
 }
 
 @media (max-width: 880px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-photo-wrap { max-width: 380px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-portrait-wrap {
+        grid-row: 1;
+        justify-self: center;
+        width: min(86%, 19rem);
+        margin-top: -1rem;
+        margin-bottom: -1rem;
+    }
     .spec-row { grid-template-columns: 110px 1fr; }
     .hero-links { margin-left: 0; width: 100%; }
+}
+
+@media (max-width: 560px) {
+    .spec-line { flex-wrap: wrap; gap: .2rem .75rem; }
+    .spec-line-meta { white-space: normal; }
 }
 
 /* =====================================================

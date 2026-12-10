@@ -634,25 +634,11 @@ function setupMagnetic() {
     });
 }
 
-// Subtle 3D tilt on the hero photo
-function setupTilt() {
-    if (reducedMotion || !finePointer) return;
-    const wrap = document.querySelector('.hero-photo-wrap');
-    const img = document.querySelector('.hero-photo');
-    if (!wrap || !img) return;
-    wrap.addEventListener('pointermove', e => {
-        const r = wrap.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        img.style.transform = `perspective(700px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg)`;
-    });
-    wrap.addEventListener('pointerleave', () => { img.style.transform = ''; });
-}
-
 // Move the illustrated irises toward a pointer inside the hero.
 function setupPortraitGaze() {
     const portrait = document.getElementById('hero-portrait');
     if (!portrait) return;
+    const wrap = portrait.parentElement;
     const hero = portrait.closest('.hero');
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const reset = () => {
@@ -661,9 +647,9 @@ function setupPortraitGaze() {
     };
     const look = event => {
         if (preference.matches || (event.pointerType === 'touch' && !portrait.contains(event.target))) return;
-        const bounds = portrait.getBoundingClientRect();
-        const x = (event.clientX - bounds.left - bounds.width * .513) / Math.max(72, bounds.width * .44);
-        const y = (event.clientY - bounds.top - bounds.height * .279) / Math.max(70, bounds.height * .37);
+        const bounds = wrap.getBoundingClientRect();
+        const x = (event.clientX - bounds.left - bounds.width * .506) / Math.max(72, bounds.width * .44);
+        const y = (event.clientY - bounds.top - bounds.height * .295) / Math.max(70, bounds.height * .37);
         const limit = Math.max(1, Math.hypot(x, y));
         portrait.style.setProperty('--gaze-x', (x / limit).toFixed(3));
         portrait.style.setProperty('--gaze-y', (y / limit).toFixed(3));
@@ -1278,7 +1264,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setupScrolling();
     setupCtaTip();
     setupMagnetic();
-    setupTilt();
     setupPortraitGaze();
     setupCardGlow();
     setupSpotlight();
