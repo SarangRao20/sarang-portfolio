@@ -147,8 +147,8 @@ Build a portfolio website that includes:
 4. Projects (featured + archive):
    - Featured (4) = clean cards: title, subtitle, description, stack tags, links. Flagship cards also get "CASE STUDY ↗".
    - MORE WORK (collapsible) = compact rows: id, category badge, title, metric tag, links.
-   - Featured: Elysia-AI (AI AGENTS, CASE STUDY), FinServe NBFC (AI AGENTS, CASE STUDY), Nivana (AI AGENTS), LeetCode Wrapped (DATA VIZ)
-   - Additional: OLA BDM (DATA VIZ), Hospital (FULL STACK), Temple Run (CV), Reading Hall (CV), HP Battery Limiter (TOOLS & SYSTEMS, CASE STUDY), First Principles (LEARNING TOOLS, CASE STUDY)
+   - Featured, in order: Elysia-AI, HP Battery Charge Limiter, First Principles, FinServe NBFC.
+   - More Work: Nivana, LeetCode Wrapped, OLA BDM Analytics, Hospital Management System, Temple Run, Reading Hall Occupancy.
    - Case studies live under work/ and use the same style and theme as the portfolio. Older case.html?p=<slug> links redirect to the detailed pages. Case studies: elysia, nbfc, battery, first-principles. Any project becomes a case study by adding a `caseStudy` slug to its data entry.
 5. Achievements (Ideathon wins, scholarships, DSA)
 6. Certifications (IITM Diploma, ML Specialization)

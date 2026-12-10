@@ -45,6 +45,29 @@ const data = {
             ]
         },
         {
+            title: 'HP Battery Charge Limiter',
+            category: 'TOOLS & SYSTEMS',
+            caseStudy: 'battery',
+            subtitle: 'Hardware charge thresholds · Open source',
+            description: 'Reverse-engineered HP EC firmware to control battery charge limits — a safety fix shared openly for the community.',
+            tags: ['Embedded Controller', 'ACPI', 'Windows', 'Arch Linux'],
+            links: [
+                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/battery-charge-limiter' }
+            ]
+        },
+        {
+            title: 'First Principles',
+            category: 'LEARNING TOOLS',
+            caseStudy: 'first-principles',
+            subtitle: 'Engineering prep workspace · Open source',
+            description: 'Local-first engineering prep workspace for DSA, system design, and interactive backend lessons, with a companion terminal CLI.',
+            tags: ['DSA', 'System Design', 'Backend', 'CLI'],
+            links: [
+                { name: 'LIVE DEMO ↗', url: 'https://sarangrao20.github.io/first-principles/' },
+                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/first-principles' }
+            ]
+        },
+        {
             title: 'FinServe NBFC',
             category: 'AI AGENTS',
             caseStudy: 'nbfc',
@@ -65,7 +88,10 @@ const data = {
                 { name: 'LIVE DEMO ↗', url: 'https://nbfc-inc.vercel.app/' },
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/NBFC' }
             ]
-        },
+        }
+    ],
+
+    additionalProjects: [
         {
             title: 'Nivana',
             category: 'AI AGENTS',
@@ -82,6 +108,7 @@ const data = {
                 'Shipped full stack: Flask, PostgreSQL, Redis, Celery async alerts and reports.'
             ],
             tags: ['Flask', 'PostgreSQL', 'Redis', 'Celery', 'Gemini API'],
+            metric: 'CONVERSATIONAL AI',
             links: [
                 { name: 'LIVE DEMO ↗', url: 'https://nivana-azure.vercel.app' },
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/Nivana' }
@@ -103,14 +130,12 @@ const data = {
                 'CI/CD on Vercel \u2014 live deploy with cached analytics pipeline.'
             ],
             tags: ['FastAPI', 'React', 'GraphQL', 'Redis', 'Recharts'],
+            metric: 'INTERACTIVE CHARTS',
             links: [
                 { name: 'LIVE DEMO ↗', url: 'https://leetcode-wrapped-two.vercel.app' },
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/LeetCodeWrapped' }
             ]
-        }
-    ],
-
-    additionalProjects: [
+        },
         {
             title: 'OLA BDM Analytics',
             category: 'DATA VIZ',
@@ -146,27 +171,6 @@ const data = {
             metric: 'YOLOv8 · OPENCV',
             links: [
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/Reading-hall-management' }
-            ]
-        },
-        {
-            title: 'HP Battery Charge Limiter',
-            category: 'TOOLS & SYSTEMS',
-            caseStudy: 'battery',
-            description: 'Reverse-engineered HP EC firmware to control battery charge limits — a safety fix shared openly for the community.',
-            metric: 'EC FIRMWARE · 2023',
-            links: [
-                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/battery-charge-limiter' }
-            ]
-        },
-        {
-            title: 'First Principles',
-            category: 'LEARNING TOOLS',
-            caseStudy: 'first-principles',
-            description: 'Local-first engineering prep workspace for DSA, system design, and interactive backend lessons, with a companion terminal CLI.',
-            metric: 'DSA · SYSTEM DESIGN · BACKEND',
-            links: [
-                { name: 'LIVE DEMO ↗', url: 'https://sarangrao20.github.io/first-principles/' },
-                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/first-principles' }
             ]
         }
     ],
@@ -853,13 +857,17 @@ function setupTerminal() {
             '&nbsp;&nbsp;· leads 5 AI interns · FastAPI + Google ADK document intelligence<br>' +
             '&nbsp;&nbsp;· consolidated 2 fragmented repos → 1 maintained production repo<br>' +
             '&nbsp;&nbsp;· ships production CV room-inventory pipeline + conversational AI'),
-        projects: () => out(
-            '<span class="term-hl">P-01</span> Elysia-AI ........... voice assistant · 110+ tools <span class="term-muted">[solo]</span> ' + link('CASE STUDY', 'case.html?p=elysia') + '<br>' +
-            '<span class="term-hl">P-02</span> FinServe NBFC ...... multi-agent loan origination <span class="term-muted">[live]</span> ' + link('CASE STUDY', 'case.html?p=nbfc') + ' ' + link('DEMO', 'https://nbfc-inc.vercel.app/') + '<br>' +
-            '<span class="term-hl">P-03</span> Nivana .............. mental health conversational AI<br>' +
-            '<span class="term-hl">P-04</span> LeetCode Wrapped .. dev data viz<br>' +
-            '<span class="term-hl">P-09</span> HP Battery Limiter . EC firmware · flagship ' + link('CASE STUDY', 'case.html?p=battery') + ' ' + link('GITHUB', 'https://github.com/SarangRao20/battery-charge-limiter') + '<br>' +
-            '<span class="term-hl">P-10</span> First Principles ...... local-first engineering prep ' + link('CASE STUDY', 'work/first-principles.html') + '<br>'),
+        projects: () => {
+            const row = (project, index) => {
+                const id = String(index + 1).padStart(2, '0');
+                const caseStudy = project.caseStudy ? [link('CASE STUDY', `work/${project.caseStudy}.html`)] : [];
+                const links = caseStudy.concat(project.links.map(item => link(item.name, item.url)));
+                return `<span class="term-hl">P-${id}</span> ${esc(project.title)} · ${esc(project.category)} ${links.join(' ')}`;
+            };
+            const featured = data.featuredProjects.map(row);
+            const more = data.additionalProjects.map((project, index) => row(project, featured.length + index));
+            out(['FEATURED', ...featured, 'MORE WORK', ...more].join('<br>'));
+        },
         skills: () => out(
             '<span class="term-hl">LANGUAGES</span> Python · C++ · SQL · JS/TS<br>' +
             '<span class="term-hl">AI/ML</span> LangGraph · Gemini API · RAG · LLM orchestration · OpenCV · YOLO · OCR<br>' +
