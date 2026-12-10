@@ -26,16 +26,14 @@ Also mirrored from `/home/sarang/resume/career.md` (authoritative long-form sour
 
 ## Short Bio (Use on Homepage)
 
-I'm an engineer who builds practical AI systems across the stack — from computer vision pipelines to multi-agent orchestration to backend APIs. Currently AI Team Lead at Tenancy Passport (May–Dec 2026), where I consolidated two fragmented codebases into one production repo and lead a team of 5 AI interns. I ship production systems — a CV pipeline for room-inventory verification and conversational AI — and own FastAPI + ADK document-intelligence services. At PICT I'm a core member of PASC, running SIGs that teach C++, Python, Git, and ML to first-years. I care about systems that actually ship, not just models that score well on benchmarks.
+I'm an engineer who builds practical AI systems across the stack — from computer vision pipelines to multi-agent orchestration to backend APIs. Currently AI Team Lead at TenancyPassport (Jan 2026–present), where I consolidated two fragmented codebases into one production repo and lead a team of 5 AI interns. I ship production systems — a CV pipeline for room-inventory verification and conversational AI — and own FastAPI + ADK document-intelligence services. At PICT I'm a core member of PASC, running SIGs that teach C++, Python, Git, and ML to first-years. I care about systems that actually ship, not just models that score well on benchmarks.
 
 ---
 
 ## Experience
 
-### Tenancy Passport — AI Internship (Jan–Dec 2026)
-
-Joined on January 12 and became AI Team Lead on May 15. The internship runs through December 15.
-- Led a team of five and built document-intelligence services with FastAPI and Google ADK.
+### TenancyPassport — AI Team Lead (Jan 2026 — present)
+- Leads a team of 5 AI interns; owns FastAPI backend services for document-intelligence agents with Google ADK orchestration.
 - Consolidated two fragmented codebases into one maintained production repo; standardized structure, APIs, and onboarding docs.
 - Ships a production CV pipeline for property room-inventory verification; built conversational AI with session state persistence.
 
@@ -100,6 +98,10 @@ Note: The Experience timeline is work-only. Education lives in the hero TRAINING
 - Reverse-engineered HP EC firmware to control battery charge limits; shared openly as a community safety fix (2023).
 **Repo:** https://github.com/SarangRao20/battery-charge-limiter
 
+### First Principles
+- Local-first workspace for DSA, system design, and interactive backend lessons, with a companion terminal CLI.
+**Repo:** https://github.com/SarangRao20/first-principles · **Deploy:** https://sarangrao20.github.io/first-principles/
+
 ---
 
 ## Achievements
@@ -136,9 +138,29 @@ Communication, leadership, project management, mentoring 10+ engineers, report w
 
 ---
 
-## Portfolio pages
+## Website Structure (Agent Instructions)
 
-The homepage leads with selected work, the Tenancy Passport internship, and the project archive. Elysia-AI, FinServe NBFC, Battery Charge Limiter, and First Principles have dedicated pages under `work/`. The original Sarang OS lives at `sarang-os.html?os=1`.
+Build a portfolio website that includes:
+1. Home (Headline + short bio + featured projects)
+2. Overview (longer bio + currently learning)
+3. Experience (timeline)
+4. Projects (featured + archive):
+   - Featured (4) = clean cards: title, subtitle, description, stack tags, links. Flagship cards also get "CASE STUDY ↗".
+   - MORE WORK (collapsible) = compact rows: id, category badge, title, metric tag, links.
+   - Featured: Elysia-AI (AI AGENTS, CASE STUDY), FinServe NBFC (AI AGENTS, CASE STUDY), Nivana (AI AGENTS), LeetCode Wrapped (DATA VIZ)
+   - Additional: OLA BDM (DATA VIZ), Hospital (FULL STACK), Temple Run (CV), Reading Hall (CV), HP Battery Limiter (TOOLS & SYSTEMS, CASE STUDY), First Principles (LEARNING TOOLS, CASE STUDY)
+   - Case studies live under work/ and use the same style and theme as the portfolio. Older case.html?p=<slug> links redirect to the detailed pages. Case studies: elysia, nbfc, battery, first-principles. Any project becomes a case study by adding a `caseStudy` slug to its data entry.
+5. Achievements (Ideathon wins, scholarships, DSA)
+6. Certifications (IITM Diploma, ML Specialization)
+7. Skills (grouped)
+8. Contact (email, phone, LinkedIn, GitHub, LeetCode)
+
+Design notes:
+- Keep it clean and modern, easy to scan.
+- Prefer action-oriented bullets and project cards with tags (AI, ML, LLM, Multi-Agent, CV, Backend).
+- Include external links for GitHub + deployed projects.
+- Do not add false metrics or fake employers.
+- Motion layer: pointer spotlight, section tracker, card cursor glow, hero typing line, heading line-reveal mask, marquee hover speed-up, blinking cursors. Interactive terminal (collapsible) with commands: help, about, experience, projects, skills, achievements, contact, resume, ls, whoami, pwd, sudo, clear. All JS motion respects prefers-reduced-motion & pointer-coarse.
 
 ---
 

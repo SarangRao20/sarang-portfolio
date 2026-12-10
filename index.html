@@ -1,272 +1,552 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sarang Rao — AI &amp; Software Engineer</title>
-  <meta name="description" content="Sarang Rao builds AI systems, desktop tools and interactive engineering resources. Explore the work and the decisions behind it.">
-  <meta name="theme-color" content="#131319">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Sarang Rao — AI &amp; Software Engineer">
-  <meta property="og:description" content="Selected work in AI engineering, desktop tools, and learning from first principles.">
-  <meta property="og:image" content="https://sarangrao.vercel.app/assets/editorial/sarang.webp">
-  <meta property="og:url" content="https://sarangrao.vercel.app/">
-  <link rel="canonical" href="https://sarangrao.vercel.app/">
-  <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/editorial/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="editorial.css">
-  <link rel="stylesheet" href="article.css">
-  <link rel="stylesheet" href="after-hours.css">
-  <script src="assets/vendor/motion-12.40.0.js" defer></script>
-  <script src="site.js" defer></script>
-  <script type="module" src="workbench.mjs"></script>
-  <script>
-    if (new URLSearchParams(location.search).get('os') === '1') {
-      location.replace('sarang-os.html' + location.search + location.hash);
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarang Rao — AI / ML Engineer</title>
+    <meta name="description" content="Sarang Rao — AI/ML engineer building production AI systems: multi-agent orchestration, RAG, computer vision, LLM pipelines, and full-stack backend. AI Team Lead at TenancyPassport.">
+    <meta name="keywords" content="AI Engineer, ML Engineer, LLM, RAG, Multi-Agent Systems, LangGraph, Computer Vision, FastAPI, Python">
+    <meta name="author" content="Sarang Rao">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="profile">
+    <meta property="profile:first_name" content="Sarang">
+    <meta property="profile:last_name" content="Rao">
+    <meta property="og:site_name" content="Sarang Rao — Portfolio">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Sarang Rao — AI / ML Engineer">
+    <meta property="og:description" content="Production AI systems: multi-agent orchestration, RAG pipelines, voice AI, computer vision, and full-stack backend. AI Team Lead at TenancyPassport.">
+    <meta property="og:url" content="https://sarangrao.vercel.app/">
+    <meta property="og:image" content="https://sarangrao.vercel.app/Images/sarang.jpg">
+    <meta property="og:image:alt" content="Portrait of Sarang Rao, AI / ML Engineer">
+    <link rel="canonical" href="https://sarangrao.vercel.app/">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sarang Rao — AI / ML Engineer">
+    <meta name="twitter:description" content="Production AI systems: multi-agent orchestration, RAG pipelines, voice AI, computer vision, and full-stack backend. AI Team Lead at TenancyPassport.">
+    <meta name="twitter:image" content="https://sarangrao.vercel.app/Images/sarang.jpg">
+    <meta name="twitter:image:alt" content="Portrait of Sarang Rao, AI / ML Engineer">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png">
+    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+    <link rel="shortcut icon" href="favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="manifest" href="favicon/site.webmanifest">
+    <meta name="theme-color" content="#F2F1EB">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "#person",
+                "name": "Sarang Rao",
+                "givenName": "Sarang",
+                "familyName": "Rao",
+                "jobTitle": "AI / ML Engineer",
+                "description": "AI/ML engineer building production AI systems: multi-agent orchestration, RAG pipelines, voice AI, computer vision, and full-stack backend. AI Team Lead at TenancyPassport.",
+                "worksFor": {
+                    "@type": "Organization",
+                    "name": "TenancyPassport"
+                },
+                "email": "mailto:raosarang2006@gmail.com",
+                "url": "https://sarangrao.vercel.app/",
+                "image": "https://sarangrao.vercel.app/Images/sarang.jpg",
+                "sameAs": [
+                    "https://github.com/SarangRao20",
+                    "https://linkedin.com/in/sarang-rao-262bbb324",
+                    "https://leetcode.com/u/SarangRao"
+                ],
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "IIT Madras"
+                },
+                "knowsAbout": [
+                    "Machine Learning", "Multi-Agent Systems", "RAG", "LangGraph",
+                    "Computer Vision", "LLM", "FastAPI", "Python"
+                ],
+                "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" }
+            },
+            {
+                "@type": "ProfilePage",
+                "@id": "#profilepage",
+                "url": "https://sarangrao.vercel.app/",
+                "name": "Sarang Rao — AI / ML Engineer",
+                "mainEntity": { "@id": "#person" }
+            }
+        ]
     }
-  </script>
+    </script>
+
+    <!-- Theme (before paint, no flash) -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('sr-theme')
+                    || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', t);
+            } catch (e) { /* default light */ }
+        })();
+    </script>
+
+    <!-- Styles & Scripts -->
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <script defer src="os.js"></script>
+
+    <!-- Fonts: Archivo (variable width) for display + body, IBM Plex Mono for data -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- EmailJS (deferred — public key is passed with the send call in script.js) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- Vercel Web Analytics -->
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
-<body class="home">
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="page-progress" aria-hidden="true"></div>
-  <div class="masthead" id="top">
-    <header class="site-header wrap">
-      <a class="wordmark" href="./" aria-label="Sarang Rao home"><span class="mark">SR</span><span>Sarang Rao</span></a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#projects">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="header-action" href="#resumes">Résumés <span aria-hidden="true">↗</span></a>
+<body>
+
+    <a class="skip-link mono" href="#top">SKIP TO MAIN CONTENT →</a>
+
+    <!-- ===== BOOT SEQUENCE ===== -->
+    <div class="boot" id="boot" aria-hidden="true">
+        <div class="boot-inner mono">
+            <div class="boot-lines" id="boot-lines"></div>
+            <div class="boot-meter">
+                <span class="boot-pct" id="boot-pct">0%</span>
+                <span class="boot-bar"><span class="boot-fill" id="boot-fill"></span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CHROME: progress / grain / CTA tooltip ===== -->
+    <span class="progress" id="progress" aria-hidden="true"></span>
+    <div class="grain" aria-hidden="true"></div>
+    <span class="spotlight" id="spotlight" aria-hidden="true"></span>
+    <span id="cur-dot" aria-hidden="true"></span>
+    <span id="cur-ring" aria-hidden="true"></span>
+    <span class="sec-tracker mono" id="sec-tracker" aria-hidden="true">
+        <span id="sec-tracker-label">§01</span>
+        <span class="sec-tracker-rail"><span class="sec-tracker-fill" id="sec-tracker-fill"></span></span>
+    </span>
+    <span class="cta-tip" id="cta-tip" aria-hidden="true"><span class="cta-tip-inner mono">EMAIL ME →</span></span>
+
+    <!-- ===== TOP BAR ===== -->
+    <header class="topbar" id="topbar">
+        <a class="topbar-id" href="#top">
+            <span class="topbar-mark" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 170" fill="none">
+                    <path d="M22 46 H76 Q98 46 98 62 Q98 78 76 82 L34 90 Q18 94 18 110 Q18 128 44 128 H104" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M128 46 V128 M128 46 H160 Q186 46 186 70 Q186 94 160 98 H128 M160 98 L192 128" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="mono">SARANG.RAO</span>
+        </a>
+        <nav class="topbar-nav" id="topbar-nav" aria-label="Sections">
+            <a href="#overview" class="nav-link"><span class="nav-num">01</span>Overview</a>
+            <a href="#experience" class="nav-link"><span class="nav-num">02</span>Experience</a>
+            <a href="#projects" class="nav-link"><span class="nav-num">03</span>Projects</a>
+            <a href="#skills" class="nav-link"><span class="nav-num">04</span>Skills</a>
+            <a href="#achievements" class="nav-link"><span class="nav-num">05</span>Achievements</a>
+            <a href="#certifications" class="nav-link"><span class="nav-num">06</span>Certifications</a>
+            <a href="#contact" class="nav-link nav-link-cta"><span class="nav-num">07</span>Contact</a>
+        </nav>
+        <div class="topbar-tools">
+            <button class="theme-btn mono" id="theme-btn" aria-label="Toggle dark mode" aria-pressed="false">DARK</button>
+            <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span>
+            </button>
+        </div>
     </header>
-    <main id="main">
-      <section class="workbench" data-workbench aria-labelledby="workbench-title">
-        <div class="bench-inner wrap">
-          <div class="bench-copy">
-            <div data-bench-intro>
-              <p class="eyebrow bench-kicker">AFTER HOURS <span aria-hidden="true">/</span> PUNE, INDIA</p>
-              <h1 id="workbench-title">Sarang<br> Rao<span>.</span></h1>
-              <p class="bench-description">I’m an engineering student building voice assistants, AI agents, and the tools I want on my own desk.</p>
-              <a class="pill pill-lime" data-room-launch="elysia" href="work/elysia.html#walkthrough">Try Elysia-AI <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="bench-panel" data-bench-panel hidden>
-              <button class="bench-back" type="button" data-room-close>← Back to workbench</button>
-              <h2 data-preview-title tabindex="-1"></h2>
-              <p class="sr-only" data-preview-status aria-live="polite"></p>
-              <div class="bench-demo" data-preview-demo></div>
-              <a class="bench-read" data-preview-link href="work/elysia.html">Read the build <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="bench-stage">
-            <div class="room-visual" data-room-visual>
-              <img class="room-poster" src="assets/room/after-hours.webp" width="1516" height="1038" alt="A student workbench lit by a desk lamp beside a window at night" fetchpriority="high">
-              <div class="room-canvas" aria-hidden="true"></div>
-              <div class="room-hotspots" aria-label="Explore the workbench">
-                <a class="room-spot" data-room-project="elysia" data-room-launch="elysia" href="work/elysia.html#walkthrough">Elysia-AI <span aria-hidden="true">↗</span></a>
-                <a class="room-spot" data-room-project="nbfc" data-room-launch="nbfc" href="work/nbfc.html#walkthrough">FinServe NBFC <span aria-hidden="true">↗</span></a>
-                <a class="room-spot" data-room-project="battery" data-room-launch="battery" href="work/battery.html#walkthrough">Battery Limiter <span aria-hidden="true">↗</span></a>
-                <a class="room-spot" data-room-project="first" data-room-launch="first" href="work/first-principles.html#walkthrough">First Principles <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-            <div class="bench-meta">
-              <p data-room-instructions>Pick a project on the desk.</p>
-              <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true" hidden><span class="motion-indicator" aria-hidden="true"></span><span data-motion-label>Motion on</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="work-section" id="projects" aria-labelledby="work-title">
-        <div class="wrap">
-          <div class="section-heading" data-reveal>
-            <h2 id="work-title">Selected<br> work<span>.</span></h2>
-            <p>Four projects, with a closer look at the systems inside.</p>
-          </div>
-          <div class="project-grid">
-            <article class="project project-elysia" id="project-elysia">
-              <a class="project-link" href="work/elysia.html">
-                <div class="project-visual art-elysia">
-                  <div class="orb-grid" aria-hidden="true"></div>
-                  <img loading="lazy" width="500" height="500" src="assets/editorial/elysia-orb.webp" alt="">
-                  <span class="art-caption">ELYSIA / ORB VISUALIZER</span>
-                  <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                </div>
-                <div class="project-copy">
-                  <p class="eyebrow">REAL-TIME VOICE · SOLO PROJECT</p>
-                  <h3>Elysia-AI</h3>
-                  <p>A desktop assistant that can hold a live conversation and use the machine it runs on.</p>
-                  <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
-                </div>
-              </a>
-            </article>
-            <article class="project project-nbfc" id="project-nbfc">
-              <a class="project-link" href="work/nbfc.html">
-                <div class="project-visual art-nbfc" aria-hidden="true">
-                  <div class="graph-sample">
-                    <span class="graph-node graph-intake">Application</span>
-                    <span class="graph-line"></span>
-                    <span class="graph-split"><span class="graph-node">KYC</span><span class="graph-node">Fraud checks</span></span>
-                    <span class="graph-line"></span>
-                    <span class="graph-node graph-decision">Underwriting <b>↳</b></span>
-                  </div>
-                  <span class="art-caption">FINSERVE / APPLICATION FLOW</span>
-                </div>
-                <div class="project-copy">
-                  <p class="eyebrow">MULTI-AGENT SYSTEM · TEAM PROJECT</p>
-                  <h3>FinServe NBFC</h3>
-                  <p>A loan origination demo where each decision can be traced back to its inputs.</p>
-                  <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
-                </div>
-              </a>
-            </article>
-            <article class="project project-battery" id="project-battery">
-              <a class="project-link" href="work/battery.html">
-                <div class="project-visual art-battery">
-                  <img loading="lazy" src="assets/editorial/battery.webp" alt="Battery limiter's Windows dashboard">
-                </div>
-                <div class="project-copy">
-                  <p class="eyebrow">REVERSE ENGINEERING · OPEN SOURCE</p>
-                  <h3>Battery Charge Limiter</h3>
-                  <p>Restoring a hardware charge cap on an HP Pavilion from Windows and Arch Linux.</p>
-                  <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
-                </div>
-              </a>
-            </article>
-            <article class="project project-first" id="project-first">
-              <a class="project-link" href="work/first-principles.html">
-                <div class="project-visual art-first">
-                  <img loading="lazy" src="assets/editorial/first-principles.webp" alt="First Principles workspace showing DSA practice categories">
-                </div>
-                <div class="project-copy">
-                  <p class="eyebrow">ENGINEERING EDUCATION · OPEN SOURCE</p>
-                  <h3>First Principles</h3>
-                  <p>DSA practice, system design, and interactive backend lessons in one local-first workspace.</p>
-                  <span class="project-open">Explore project <span aria-hidden="true">↗</span></span>
-                </div>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
 
-      <section class="experience-section" id="experience" aria-labelledby="experience-title">
-        <div class="wrap">
-          <div class="experience-top" data-reveal>
-            <div>
-              <p class="eyebrow">TENANCY PASSPORT / JAN–DEC 2026</p>
-              <h2 id="experience-title">From intern<br>to team lead<span>.</span></h2>
-            </div>
-            <p>I started in January with a lot to learn about working on a live product. By May, I was leading an AI team of five. Eleven months later, the work I’m proudest of is the kind a tenant can use without thinking about the machinery behind it.</p>
-          </div>
-          <div class="experience-grid" data-timeline>
-            <div class="experience-time" data-reveal>
-              <span class="eyebrow">12 JAN 2026</span>
-              <h3>Finding my feet</h3>
-              <p>I learned the product by reading the code, picking up tickets, and following bugs through the application.</p>
-            </div>
-            <div class="experience-time" data-reveal>
-              <span class="eyebrow">15 MAY 2026</span>
-              <h3>Leading a team of five</h3>
-              <p>My work started to include unblocking people, reviewing changes, and deciding what we could ship safely around the parts that were already live.</p>
-            </div>
-            <div class="experience-time" data-reveal>
-              <span class="eyebrow">15 DEC 2026</span>
-              <h3>What I took from it</h3>
-              <p>I learned to follow a feature from the first idea through testing, deployment, and the awkward cases that show up when people actually use it.</p>
-            </div>
-          </div>
-          <div class="experience-details" data-reveal>
-            <h3>What we shipped and what it took</h3>
-            <details open>
-              <summary>Documents, inventory, and answers in chat</summary>
-              <p>I built a document agent that could read tenancy papers and certificates from chat, with storage scoped to the session user. We also worked on a property inventory pipeline and a specialist agent that the product could route inventory questions to. I helped consolidate overlapping retrieval services so the product had one place to go for that work.</p>
-            </details>
-            <details>
-              <summary>Repair tickets over a phone call</summary>
-              <p>We experimented with F5-TTS voice cloning early on. For the shipped SnapMend flow, I connected ElevenLabs to a custom MCP server so tenants could raise a repair, hear proposed dates, and confirm a slot by phone. Getting identity and the integration handshake right mattered as much as getting the conversation right.</p>
-            </details>
-            <details>
-              <summary>Keeping the product running</summary>
-              <p>I added Langfuse tracing and a router evaluation suite, tested a contributor’s changes on a QA branch before merging, and diagnosed two production issues involving deployment configuration and missing chat sessions. I also worked on context and refresh fixes in the main app, where a successful repair flow had to show up for the tenant.</p>
-            </details>
-          </div>
-        </div>
-      </section>
+    <main id="top" tabindex="-1">
 
-      <section class="resume-section" id="resumes" aria-labelledby="resumes-title">
-        <div class="wrap">
-          <div class="section-heading" data-reveal>
-            <h2 id="resumes-title">Résumé deck<span>.</span></h2>
-            <p>Four versions of my résumé, each focused on a different role.</p>
-          </div>
-          <div class="resume-grid">
-            <a class="resume-card" data-tilt data-reveal href="assets/resumes/sarang-rao-ai-ml.pdf" download>
-              <span class="resume-format eyebrow">PDF</span><span class="resume-arrow" aria-hidden="true">↗</span>
-              <strong>AI / ML</strong><span>Agents, vision, and applied machine learning</span>
-            </a>
-            <a class="resume-card" data-tilt data-reveal href="assets/resumes/sarang-rao-backend.pdf" download>
-              <span class="resume-format eyebrow">PDF</span><span class="resume-arrow" aria-hidden="true">↗</span>
-              <strong>Backend</strong><span>APIs, databases, and production services</span>
-            </a>
-            <a class="resume-card" data-tilt data-reveal href="assets/resumes/sarang-rao-software-engineering.pdf" download>
-              <span class="resume-format eyebrow">PDF</span><span class="resume-arrow" aria-hidden="true">↗</span>
-              <strong>Software Engineering</strong><span>Full-stack projects and systems</span>
-            </a>
-            <a class="resume-card" data-tilt data-reveal href="assets/resumes/sarang-rao-data-analytics.pdf" download>
-              <span class="resume-format eyebrow">PDF</span><span class="resume-arrow" aria-hidden="true">↗</span>
-              <strong>Data Analytics</strong><span>Data projects and visualization</span>
-            </a>
-          </div>
-        </div>
-      </section>
+        <!-- ===== HERO / MODEL CARD ===== -->
+        <section class="hero" aria-label="Introduction">
+            <div class="wrap">
+                <p class="hero-eyebrow mono" data-scramble>TECHNICAL SPECIFICATION · HUMAN, GENERALLY CAPABLE</p>
+                <h1 class="hero-name" id="hero-name" aria-label="Sarang Rao">Sarang<br>Rao</h1>
 
-      <section class="archive-section" id="archive" aria-labelledby="archive-title">
-        <div class="wrap">
-          <div class="section-heading" data-reveal>
-            <h2 id="archive-title">More projects<span>.</span></h2>
-            <p>Smaller builds, experiments, and the original portfolio desktop.</p>
-          </div>
-          <div class="filters" hidden aria-label="Filter projects">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="ai" aria-pressed="false">AI &amp; vision</button>
-            <button type="button" data-filter="apps" aria-pressed="false">Apps &amp; data</button>
-            <button type="button" data-filter="experiments" aria-pressed="false">Experiments</button>
-            <span data-filter-status class="sr-only" aria-live="polite"></span>
-          </div>
-          <ul class="archive-list">
-            <li data-group="ai"><a href="https://github.com/SarangRao20/Nivana"><strong>Nivana</strong><span>Conversational mental health prototype</span><b aria-hidden="true">↗</b></a></li>
-            <li data-group="apps"><a href="https://leetcode-wrapped-two.vercel.app"><strong>LeetCode Wrapped</strong><span>Yearly coding activity in interactive charts</span><b aria-hidden="true">↗</b></a></li>
-            <li data-group="apps"><a href="https://github.com/SarangRao20/BDM_OLA"><strong>OLA BDM Analytics</strong><span>Ride cancellations, revenue, and driver cohorts</span><b aria-hidden="true">↗</b></a></li>
-            <li data-group="apps"><a href="https://github.com/SarangRao20/Hospital-Management-System---V2"><strong>Hospital Management System</strong><span>Workflows for patients, doctors, and administrators</span><b aria-hidden="true">↗</b></a></li>
-            <li data-group="ai"><a href="https://github.com/SarangRao20/Reading-hall-management"><strong>Reading Hall Occupancy</strong><span>Seat detection with computer vision</span><b aria-hidden="true">↗</b></a></li>
-            <li data-group="ai experiments"><a href="https://github.com/SarangRao20/Temple-Run-game-Position-Based"><strong>Gesture-based game controller</strong><span>Hand tracking as a game input</span><b aria-hidden="true">↗</b></a></li>
-            <li data-group="experiments"><a href="sarang-os.html?os=1"><strong>Sarang OS</strong><span>My original experimental portfolio desktop</span><b aria-hidden="true">↗</b></a></li>
-          </ul>
-        </div>
-      </section>
+                <div class="hero-grid">
+                    <div class="spec-card" id="spec-card">
+                        <div class="spec-row">
+                            <span class="spec-key mono">CLASS</span>
+                            <span class="spec-val">AI/ML Engineer — production systems, end to end</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">TRAINING</span>
+                            <span class="spec-val is-stack">
+                                <span class="spec-line">
+                                    <span>B.Tech E&amp;CE — PICT Pune</span>
+                                    <span class="spec-line-meta mono">9.07 CGPA · EXP. 2028</span>
+                                </span>
+                                <span class="spec-line">
+                                    <span>IIT Madras BS — Data Science</span>
+                                    <span class="spec-line-meta mono">DIPLO PROG ✓ · DS IN PROG</span>
+                                </span>
+                            </span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">MODALITIES</span>
+                            <span class="spec-val">Multi-agent orchestration · RAG · LLM pipelines · Computer vision</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">DEPLOYED AT</span>
+                            <span class="spec-val">TenancyPassport · FinServe NBFC · Nivana · Elysia-AI</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">LOCATION</span>
+                            <span class="spec-val">Pune, India</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-key mono">STATUS</span>
+                            <span class="spec-val"><span class="dot" aria-hidden="true"></span>AI Team Lead @ TenancyPassport</span>
+                        </div>
+                    </div>
 
-      <section class="about-section" id="overview" aria-labelledby="about-title">
-        <div class="wrap about-grid" data-reveal>
-          <h2 id="about-title">A little<br>about me<span>.</span></h2>
-          <div>
-            <p>I study Electronics and Computer Engineering at PICT Pune alongside Data Science at IIT Madras. At PICT’s ACM Student Chapter, I’ve helped teach C++, Python, Git, and machine learning to first-year students.</p>
-            <p id="skills">Most of my work is in Python and TypeScript. I tend to reach for FastAPI, React, and the simplest data store that fits the problem.</p>
-            <p id="achievements">I won the Innowave 2025 and FY Healthcare Track ideathons and was selected as a Reliance Foundation Scholar.</p>
-            <p id="certifications">I completed IIT Madras’s Diploma in Programming and DeepLearning.AI’s Machine Learning Specialization.</p>
-          </div>
+                    <div class="hero-photo-wrap">
+                        <picture>
+                            <source srcset="Images/sarang.avif" type="image/avif">
+                            <source srcset="Images/sarang.webp" type="image/webp">
+                            <img src="Images/sarang.jpg" alt="Portrait of Sarang Rao, AI / ML Engineer based in Pune, India" class="hero-photo" fetchpriority="high">
+                        </picture>
+                        <span class="photo-caption mono">FIG. 1 — THE SYSTEM IN QUESTION</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">View projects</a>
+                    <a href="assets/sarang-rao-resume.pdf" download="Sarang-Rao-Resume.pdf" class="btn btn-ghost">Download resume<span class="mono btn-suffix">.PDF</span></a>
+                    <div class="hero-links">
+                        <a href="https://github.com/SarangRao20" target="_blank" rel="noopener noreferrer" class="mono text-link">GITHUB ↗</a>
+                        <a href="https://linkedin.com/in/sarang-rao-262bbb324" target="_blank" rel="noopener noreferrer" class="mono text-link">LINKEDIN ↗</a>
+                    </div>
+                </div>
+            </div>
+            <div class="ruler" aria-hidden="true"></div>
+        </section>
+
+        <!-- ===== BENCHMARKS STRIP ===== -->
+        <section class="bench" aria-label="Key numbers">
+            <div class="wrap bench-grid" id="bench-grid"></div>
+        </section>
+
+        <!-- ===== MARQUEE ===== -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track mono" id="marquee-track">
+                <span>MULTI-AGENT SYSTEMS</span><i></i>
+                <span>RAG PIPELINES</span><i></i>
+                <span>VOICE AI</span><i></i>
+                <span>COMPUTER VISION</span><i></i>
+                <span>LLM ORCHESTRATION</span><i></i>
+                <span>LangGraph · FASTAPI</span><i></i>
+                <span>SHIPS TO PRODUCTION</span><i></i>
+            </div>
         </div>
-      </section>
+
+        <!-- ===== INTERACTIVE TERMINAL ===== -->
+        <section class="term-shell" aria-label="Interactive terminal">
+            <div class="wrap">
+                <div class="term-window" id="term-window">
+                    <button class="term-bar mono" id="term-toggle" aria-expanded="false" aria-controls="term-body">
+                        <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="term-title">interactive://sarang.rao</span>
+                        <span class="term-state">RUN ▾</span>
+                    </button>
+                    <div class="term-body" id="term-body" hidden>
+                        <div class="term-screen" id="term-screen" role="log" aria-live="polite"></div>
+                        <div class="term-prompt-row mono">
+                            <span class="term-ps1">sarang@portfolio:~$</span>
+                            <span class="term-cmd" id="term-cmd" aria-hidden="true"></span>
+                            <span class="term-cursor" id="term-cursor" aria-hidden="true"></span>
+                            <input class="term-input mono" id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="terminal command" tabindex="0">
+                        </div>
+                        <div class="term-chips" aria-label="quick commands">
+                            <button class="term-chip mono" data-cmd="help">help</button>
+                            <button class="term-chip mono" data-cmd="projects">projects</button>
+                            <button class="term-chip mono" data-cmd="skills">skills</button>
+                            <button class="term-chip mono" data-cmd="experience">experience</button>
+                            <button class="term-chip mono" data-cmd="contact">contact</button>
+                            <button class="term-chip mono" data-cmd="resume">resume</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 01 OVERVIEW ===== -->
+        <section id="overview" class="section">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-num mono" data-scramble>§ 01</span>
+                    <h2 class="sec-title">Overview</h2>
+                </header>
+                <div class="overview-grid">
+                    <div class="overview-text reveal">
+                        <p class="lead">I build AI systems that survive contact with production — from computer-vision pipelines and conversational AI to real-time voice assistants and multi-agent orchestration.</p>
+                        <p>I'm the <a href="#RUN-01" class="org-link">AI Team Lead at TenancyPassport</a>, where I lead a team of 5 AI interns, consolidated two fragmented codebases into one maintained production repo, and ship production systems — a computer-vision pipeline for property room-inventory verification and conversational AI for tenant/landlord self-service — while owning the FastAPI backend services for agentic document intelligence with Google ADK orchestration. I've also shipped <a href="#projects" class="org-link">Elysia-AI</a> (real-time voice assistant, 110+ tools) and led a multi-agent <a href="#projects" class="org-link">loan origination engine for an NBFC</a>.</p>
+                        <p>At PICT I'm a core member of PASC, running SIGs that give first-years a headstart — I've taught C++, Python, Git, and ML. Off the clock: LeetCode Wrapped, and architecture that actually ships — not just models that score well on benchmarks.</p>
+                    </div>
+                    <aside class="overview-aside reveal">
+                        <h3 class="aside-title mono">CURRENTLY LEARNING</h3>
+                        <ul class="learn-list">
+                            <li>Google ADK agent workflows</li>
+                            <li>LangGraph &amp; agent runtimes</li>
+                            <li>System design &amp; distributed systems</li>
+                            <li>Docker &amp; cloud deployment</li>
+                            <li>MLOps</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 02 EXPERIENCE ===== -->
+        <section id="experience" class="section section-alt">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-num mono" data-scramble>§ 02</span>
+                    <h2 class="sec-title">Experience</h2>
+                    <p class="sec-sub">Most recent first. Status tags are accurate.</p>
+                </header>
+                <ol class="log" id="experience-log"><!-- populated by script.js --></ol>
+                <noscript>
+                    <ul>
+                        <li><strong>AI Team Lead — TenancyPassport</strong> (Jan 2026–present): consolidated two fragmented repos into one maintained production repo; team lead of 5 AI interns; ships a production CV pipeline for room-inventory verification and conversational AI; owns FastAPI + ADK document-intelligence services.</li>
+                    </ul>
+                    <p>Projects by Sarang Rao: Elysia-AI (voice AI assistant, 110+ tools), FinServe NBFC (multi-agent loan origination), Nivana (mental health conversational AI), OLA BDM Analytics (50K+ records), LeetCode Wrapped.</p>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- ===== 03 EVALUATIONS (PROJECTS) ===== -->
+        <section id="projects" class="section">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-num mono" data-scramble>§ 03</span>
+                    <h2 class="sec-title">Projects</h2>
+                    <p class="sec-sub">Selected systems — with proof where it exists, and none invented where it doesn't.</p>
+                </header>
+                <div class="feat-grid" id="featured-grid"><!-- populated by script.js --></div>
+
+                <details class="more-work">
+                    <summary class="more-summary mono">MORE WORK <span class="more-count mono" id="more-count"></span><span class="more-chevron" aria-hidden="true">▾</span></summary>
+                    <ul class="more-list" id="more-work"><!-- populated by script.js --></ul>
+                </details>
+            </div>
+        </section>
+
+        <!-- ===== 04 CAPABILITIES (SKILLS) ===== -->
+        <section id="skills" class="section section-alt">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-num mono" data-scramble>§ 04</span>
+                    <h2 class="sec-title">Skills</h2>
+                </header>
+                <div class="cap-matrix" id="skills-matrix"><!-- populated by script.js --></div>
+            </div>
+        </section>
+
+        <!-- ===== 05 ACHIEVEMENTS ===== -->
+        <section id="achievements" class="section">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-num mono" data-scramble>§ 05</span>
+                    <h2 class="sec-title">Achievements</h2>
+                    <p class="sec-sub">Ideathon wins &amp; scholarships — with proof where it exists.</p>
+                </header>
+                <div class="cites">
+                    <article class="cite reveal">
+                        <span class="cite-type mono">[IDEATHON]</span>
+                        <div class="cite-body">
+                            <h3 class="cite-title">Innowave 2025 Champion</h3>
+                            <p class="cite-meta">PICT ACM Chapter · Healthcare Innovation Track</p>
+                            <p class="cite-desc">Winner (1st place) at PICT ACM's ideathon with a healthcare-focused AI solution.</p>
+                        </div>
+                    </article>
+                    <article class="cite reveal">
+                        <span class="cite-type mono">[IDEATHON]</span>
+                        <div class="cite-body">
+                            <h3 class="cite-title">FY Healthcare Track Winner</h3>
+                            <p class="cite-meta">First Year Healthcare Ideathon</p>
+                            <p class="cite-desc">Top solution in the healthcare track — earned back my ideathon trophies.</p>
+                        </div>
+                    </article>
+                    <article class="cite reveal">
+                        <span class="cite-type mono">[SCHOLAR]</span>
+                        <div class="cite-body">
+                            <h3 class="cite-title">Reliance Foundation Scholar</h3>
+                            <p class="cite-meta">Reliance Foundation · 2024 cohort</p>
+                            <p class="cite-desc">Selected among the top 1% nationally for the Reliance Foundation undergraduate scholarship.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 06 CERTIFICATIONS ===== -->
+        <section id="certifications" class="section section-alt">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-num mono" data-scramble>§ 06</span>
+                    <h2 class="sec-title">Certifications</h2>
+                    <p class="sec-sub">Credentials that back the work — from IIT Madras and Coursera.</p>
+                </header>
+                <div class="cites">
+                    <article class="cite reveal">
+                        <span class="cite-type mono">[DIPLOMA]</span>
+                        <div class="cite-body">
+                            <h3 class="cite-title">BS in Data Science &amp; Programming</h3>
+                            <p class="cite-meta">Indian Institute of Technology Madras</p>
+                            <p class="cite-desc">Completed the Diploma in Programming (2025) from the IIT Madras BS program in Data Science and Applications; Data Science diploma in progress alongside a B.Tech in E&amp;CE at PICT.</p>
+                            <a class="text-link mono" href="https://study.iitm.ac.in/ds/" target="_blank" rel="noopener noreferrer">PROGRAM ↗</a>
+                        </div>
+                    </article>
+                    <article class="cite reveal">
+                        <span class="cite-type mono">[CERT]</span>
+                        <div class="cite-body">
+                            <h3 class="cite-title">Machine Learning Specialization</h3>
+                            <p class="cite-meta">DeepLearning.AI · Andrew Ng · Coursera</p>
+                            <p class="cite-desc">Completed the full ML Specialization covering supervised learning, advanced algorithms, and unsupervised learning — foundational to every ML and agent system I build.</p>
+                            <a class="text-link mono" href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener noreferrer">COURSE ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 07 INFERENCE (CONTACT) ===== -->
+        <section id="contact" class="section section-dark">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-num mono" data-scramble>§ 07</span>
+                    <h2 class="sec-title">Contact</h2>
+                    <p class="sec-sub">Recruiting, collaborating, or just talking systems — my inbox is open.</p>
+                </header>
+                <a href="mailto:raosarang2006@gmail.com" class="contact-big">
+                    <span class="contact-big-line">Let's build</span>
+                    <span class="contact-big-line">something real <span class="contact-big-arrow">→</span></span>
+                </a>
+                <div class="contact-grid">
+                    <div class="contact-meta">
+                        <div class="meta-row">
+                            <span class="spec-key mono">EMAIL</span>
+                            <span class="meta-email">
+                                <a href="mailto:raosarang2006@gmail.com">raosarang2006@gmail.com</a>
+                                <button type="button" class="copy-btn mono" id="copy-email" data-email="raosarang2006@gmail.com" aria-label="Copy email address to clipboard">COPY</button>
+                            </span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="spec-key mono">PHONE</span>
+                            <a href="tel:+919421140800">+91 94211 40800</a>
+                        </div>
+                        <div class="meta-row">
+                            <span class="spec-key mono">LINKEDIN</span>
+                            <a href="https://linkedin.com/in/sarang-rao-262bbb324" target="_blank" rel="noopener noreferrer">in/sarang-rao-262bbb324 ↗</a>
+                        </div>
+                        <div class="meta-row">
+                            <span class="spec-key mono">GITHUB</span>
+                            <a href="https://github.com/SarangRao20" target="_blank" rel="noopener noreferrer">@SarangRao20 ↗</a>
+                        </div>
+                        <div class="meta-row">
+                            <span class="spec-key mono">LEETCODE</span>
+                            <a href="https://leetcode.com/u/SarangRao" target="_blank" rel="noopener noreferrer">u/SarangRao ↗</a>
+                        </div>
+                    </div>
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="name" class="mono">Your Name</label>
+                            <input type="text" id="name" name="name" required maxlength="100" placeholder="Your name" autocomplete="name" aria-describedby="name-error">
+                            <span class="field-error mono" id="name-error" role="alert"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="mono">Your Email</label>
+                            <input type="email" id="email" name="email" required maxlength="150" placeholder="you@company.com" autocomplete="email" aria-describedby="email-error">
+                            <span class="field-error mono" id="email-error" role="alert"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="mono">Message</label>
+                            <textarea id="message" name="message" required maxlength="4000" placeholder="Tell me about the role, the problem, or the idea…" rows="6" aria-describedby="message-error"></textarea>
+                            <span class="field-error mono" id="message-error" role="alert"></span>
+                        </div>
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-light btn-submit">Send message →</button>
+                        <p class="form-status mono" id="form-status" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
-    <footer class="site-footer" id="contact">
-      <div class="wrap">
-        <h2 data-reveal>Let’s talk<span>.</span></h2>
-        <a class="email" href="mailto:raosarang2006@gmail.com">raosarang2006@gmail.com <span aria-hidden="true">↗</span></a>
-        <div class="footer-meta">
-          <span>Sarang Rao · Pune, India</span>
-          <div><a href="https://github.com/SarangRao20">GitHub ↗</a><a href="https://linkedin.com/in/sarang-rao-262bbb324">LinkedIn ↗</a><a href="#resumes">Résumés ↗</a><a href="https://leetcode.com/u/SarangRao">LeetCode ↗</a></div>
-          <a href="#top">Back to top ↑</a>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer-scroll" aria-hidden="true">
+        <div class="fs-track">
+            <span>SARANG RAO</span><i></i><span>PUNE · INDIA</span><i></i><span>AI / ML ENGINEER</span><i></i><span>SHIPS TO PRODUCTION</span><i></i><span>LANGGRAPH · RAG · CV · VOICE</span><i></i>
+            <span>SARANG RAO</span><i></i><span>PUNE · INDIA</span><i></i><span>AI / ML ENGINEER</span><i></i><span>SHIPS TO PRODUCTION</span><i></i><span>LANGGRAPH · RAG · CV · VOICE</span><i></i>
         </div>
-      </div>
+    </div>
+    <footer class="footer">
+        <div class="wrap footer-grid">
+            <span class="mono">© 2026 SARANG RAO</span>
+            <span class="mono footer-mid">DESIGNED &amp; BUILT BY HAND · INDIA <span id="local-time">--:--:--</span></span>
+            <a href="#top" class="mono text-link">BACK TO TOP ↑</a>
+        </div>
     </footer>
-  </div>
+
+    <!-- ===== SARANG OS — DESKTOP OVERLAY (entered via the relaunch pill, or ?os=1) ===== -->
+    <div id="sarangos" aria-hidden="true">
+        <div class="os-wallpaper" aria-hidden="true">
+            <div class="os-wall-mark mono" aria-hidden="true">
+                <span class="os-wall-mark-tag">SARANG.OS — HAND-ROLLED · NO FRAMEWORKS</span>
+                <span class="os-wall-mark-name">SARANG<span class="accent">.RAO</span></span>
+                <span class="os-wall-mark-role">AI / ML ENGINEER — PRODUCTION SYSTEMS, END TO END</span>
+                <span class="os-wall-mark-meta">RAG · MULTI-AGENT · VOICE AI · CV&nbsp;&nbsp;|&nbsp;&nbsp;PUNE · IST</span>
+            </div>
+        </div>
+        <canvas id="os-rain" aria-hidden="true"></canvas>
+        <div class="os-wall-tags mono" aria-hidden="true">
+            <span id="os-wall-tag-v">OS REL v2.9.7</span>
+            <span id="os-wall-tag-h">sarang.rao@desktop</span>
+        </div>
+        <div class="os-icons" id="os-icons" role="toolbar" aria-label="Desktop"></div>
+        <div class="os-layer" id="os-layer"></div>
+        <div class="os-wclock mono" id="os-wclock" role="img" aria-label="Desktop clock, IST" data-tip="click: change wallpaper">
+            <span id="os-wclock-t">--:--:--</span>
+            <span id="os-wclock-d">—</span>
+        </div>
+        <div class="os-start" id="os-start" role="menu"></div>
+        <div class="os-ctx mono" id="os-ctx" hidden role="menu" aria-label="Desktop menu"></div>
+        <div class="os-taskbar" id="os-taskbar">
+            <button class="os-startbtn mono" id="os-startbtn" type="button" aria-expanded="false" aria-label="Open Start menu">SR</button>
+            <div class="os-tasks" id="os-tasks" role="toolbar" aria-label="Running apps"></div>
+            <div class="os-tray mono">
+                <span class="os-led" id="os-led"><span class="dot" aria-hidden="true"></span>SYSTEMS NOMINAL</span>
+                <button class="os-tray-key" id="os-theme" type="button" aria-label="Toggle theme">DARK</button>
+                <button class="os-tray-key" id="os-settings" type="button" aria-label="Open Settings">⚙</button>
+                <span class="os-clock" id="os-clock" aria-label="Indian Standard Time">--:--:--</span>
+                <button class="os-tray-key" id="os-classic" type="button" aria-label="Exit to classic layout">CLASSIC</button>
+            </div>
+        </div>
+        <div class="os-crt" id="os-crt" aria-hidden="true" hidden></div>
+        <div class="os-dim" id="os-dim" aria-hidden="true" hidden></div>
+        <div class="os-splash mono" id="os-splash" hidden aria-hidden="true"></div>
+    </div>
+    <!-- ===== OS BOOT SEQUENCE (BIOS → boot menu → loading) ===== -->
+    <div class="os-boot" id="os-boot" hidden aria-hidden="true">
+        <div class="os-boot-stage" id="os-boot-stage"></div>
+        <div class="os-boot-corner mono">SARANG SYSTEMS · UEFI v2.7</div>
+    </div>
+
+    <button class="os-relaunch mono" id="os-relaunch" type="button" hidden>SARANG OS →</button>
+
 </body>
 </html>

@@ -55,6 +55,36 @@ function setupCodeCopy() {
   }
 }
 
+function setupMotion() {
+    const motion = window.Motion;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let stop = () => {};
+    const sync = () => {
+        stop();
+        const enabled = Boolean(motion) && !reduced.matches;
+        document.documentElement.dataset.motion = enabled ? 'on' : 'off';
+        if (!enabled) return;
+        const animations = new Set();
+        const reveal = element => {
+            const animation = motion.animate(element, { opacity: [.65, 1], y: [15, 0] }, {
+                duration: .52, ease: [.22, 1, .36, 1],
+            });
+            animations.add(animation);
+            animation.then(() => animations.delete(animation));
+        };
+        const hero = document.querySelector('[data-article-hero]');
+        if (hero) reveal(hero);
+        const unobserve = motion.inView('[data-reveal]', reveal, { amount: .16 });
+        stop = () => {
+            unobserve();
+            for (const animation of animations) animation.cancel();
+        };
+    };
+    reduced.addEventListener('change', sync);
+    sync();
+}
+
+setupMotion();
 setupReadingProgress();
 mountLabs(document);
 setupCodeCopy();

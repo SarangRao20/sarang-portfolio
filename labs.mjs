@@ -1,7 +1,3 @@
-function emit(lab, detail) {
-  lab.dispatchEvent(new CustomEvent('labchange', { bubbles: true, detail }));
-}
-
 function setupFlow(flow) {
   const source = flow.querySelector('.flow-source-list');
   const scenarios = [...source.querySelectorAll('[data-scenario]')].map(scenario => ({
@@ -62,7 +58,6 @@ function setupFlow(flow) {
     progress.style.width = ((step + 1) / steps.length * 100) + '%';
     back.disabled = step === 0;
     forward.disabled = step === steps.length - 1;
-    emit(flow, { title: content.title, step, total: steps.length, scenario: scenarios[current].name });
   }
 
   function selectScenario(index) {
@@ -119,7 +114,6 @@ function setupBattery(lab) {
     level.setAttribute('aria-valuetext', percentage + ' percent');
     gauge.style.width = percentage + '%';
     if (status.textContent !== labels[mode]) status.textContent = labels[mode];
-    emit(lab, { title: labels[mode], percentage, mode });
   }
 
   level.addEventListener('input', render);
@@ -151,7 +145,6 @@ function setupPractice(lab) {
         option.setAttribute('aria-pressed', String(option === button));
       }
       status.textContent = labels[action];
-      emit(lab, { title: labels[action], action });
     });
   }
   controls.hidden = false;

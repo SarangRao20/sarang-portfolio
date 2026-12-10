@@ -5,27 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Battery Charge Limiter — Sarang Rao</title>
   <meta name="description" content="An HP Pavilion had a charge-control feature beneath the BIOS menus. I traced it to the embedded controller and built a utility around it.">
-  <meta name="theme-color" content="#0b0b16">
+  <meta name="theme-color" content="#F5F3EC">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Battery Charge Limiter — Sarang Rao">
   <meta property="og:description" content="An HP Pavilion had a charge-control feature beneath the BIOS menus. I traced it to the embedded controller and built a utility around it.">
   <meta property="og:url" content="https://sarangrao.vercel.app/work/battery.html">
   <link rel="canonical" href="https://sarangrao.vercel.app/work/battery.html">
   <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../editorial.css">
+  <script src="../case-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../article.css">
   <script src="../assets/vendor/motion-12.40.0.js" defer></script>
-  <script src="../site.js" defer></script>
   <script type="module" src="../article.mjs"></script>
 </head>
 <body class="case-page case-battery">
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip-link mono" href="#main">Skip to content →</a>
+  <div class="grain" aria-hidden="true"></div>
   <div class="article-progress" aria-hidden="true"></div>
   <div class="article-masthead">
-    <header class="site-header wrap">
-      <a class="wordmark" href="../" aria-label="Sarang Rao home"><span class="mark">SR</span><span>Sarang Rao</span></a>
-      <nav class="nav" aria-label="Main navigation"><a href="../#projects">Work</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
-      <a class="header-action" href="../#resumes">Résumés <span aria-hidden="true">↗</span></a>
+    <header class="topbar case-topbar">
+        <a class="topbar-id" href="../">
+            <span class="topbar-mark" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 170" fill="none">
+                    <path d="M22 46 H76 Q98 46 98 62 Q98 78 76 82 L34 90 Q18 94 18 110 Q18 128 44 128 H104" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M128 46 V128 M128 46 H160 Q186 46 186 70 Q186 94 160 98 H128 M160 98 L192 128" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="mono">SARANG.RAO</span>
+        </a>
+        <div class="topbar-tools">
+            <a href="../#projects" class="nav-link nav-link-cta article-home-link">← Back to work</a>
+            <button class="theme-btn mono" id="theme-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">DARK</button>
+        </div>
     </header>
     <div class="article-hero wrap">
       <div class="article-hero-copy" data-article-hero>
@@ -33,12 +47,12 @@
         <p class="eyebrow">HARDWARE / REVERSE ENGINEERING</p>
         <h1 id="article-title">Battery Charge Limiter</h1>
         <p class="article-lead">An HP Pavilion had a charge-control feature beneath the BIOS menus. I traced it to the embedded controller and built a utility around it.</p>
-        <div class="article-actions"><a class="pill" href="#walkthrough">Try the charge simulator <span aria-hidden="true">↓</span></a><a class="pill" href="https://github.com/SarangRao20/battery-charge-limiter">Source code <span aria-hidden="true">↗</span></a></div>
+        <div class="article-actions"><a class="btn btn-primary" href="#walkthrough">Try the charge simulator <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="https://github.com/SarangRao20/battery-charge-limiter">Source code <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="article-cover art-battery"><img src="../assets/editorial/battery.webp" width="382" height="518" alt="The Battery Charge Limiter Windows dashboard"><span class="art-caption">WINDOWS DASHBOARD</span></div>
     </div>
   </div>
-  <main id="main" class="article-grid wrap">
+  <main id="main" class="article-grid wrap" tabindex="-1">
     <aside class="article-aside">
       <nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><a href="#why">A missing setting</a>
         <a href="#architecture">From charge level to firmware</a>

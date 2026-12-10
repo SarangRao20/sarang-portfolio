@@ -214,12 +214,9 @@
             body() {
                 const wrap = document.createElement('div');
                 wrap.className = 'os-app';
-                const list = (D.featuredProjects || []).filter(p => p.caseStudy);
-                list.push(D.additionalProjects ? (D.additionalProjects.find(p => p.caseStudy === 'battery') || {}) : {});
-                const items = list.filter(p => p && p.title).map(p => {
-                    const links = p.caseStudy
-                        ? `<a class="text-link mono os-link" href="case.html?p=${p.caseStudy}">CASE STUDY ↗</a>`
-                        : '';
+                const list = [...(D.featuredProjects || []), ...(D.additionalProjects || [])].filter(p => p.caseStudy);
+                const items = list.map(p => {
+                    const links = `<a class="text-link mono os-link" href="work/${p.caseStudy}.html">CASE STUDY ↗</a>`;
                     const extra = (p.links || []).map(l => link(l.name, l.url, true)).join(' ');
                     const tags = (p.tags || []).map(t => `<span class="tag mono">${t}</span>`).join('');
                     return `

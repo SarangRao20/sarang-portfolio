@@ -157,6 +157,17 @@ const data = {
             links: [
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/battery-charge-limiter' }
             ]
+        },
+        {
+            title: 'First Principles',
+            category: 'LEARNING TOOLS',
+            caseStudy: 'first-principles',
+            description: 'Local-first engineering prep workspace for DSA, system design, and interactive backend lessons, with a companion terminal CLI.',
+            metric: 'DSA · SYSTEM DESIGN · BACKEND',
+            links: [
+                { name: 'LIVE DEMO ↗', url: 'https://sarangrao20.github.io/first-principles/' },
+                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/first-principles' }
+            ]
         }
     ],
 
@@ -216,7 +227,7 @@ function renderFeatured() {
             <footer class="feat-foot">
                 <div class="tag-row">${p.tags.map(t => `<span class="tag mono">${t}</span>`).join('')}</div>
                 <div class="link-row">${p.caseStudy ?
-                    `<a class="text-link mono" href="case.html?p=${p.caseStudy}">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
+                    `<a class="text-link mono" href="work/${p.caseStudy}.html">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
                     `<a class="text-link mono" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>`).join('')}</div>
             </footer>
         </article>
@@ -236,7 +247,7 @@ function renderMore() {
             <h4 class="more-title">${p.title}</h4>
             <span class="tag mono">${p.metric}</span>
             ${p.links.length ? `<div class="link-row">${p.caseStudy ?
-                `<a class="text-link mono" href="case.html?p=${p.caseStudy}">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
+                `<a class="text-link mono" href="work/${p.caseStudy}.html">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
                 `<a class="text-link mono" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>`).join('')}</div>` : ''}
         </li>
     `).join('');
@@ -847,7 +858,8 @@ function setupTerminal() {
             '<span class="term-hl">P-02</span> FinServe NBFC ...... multi-agent loan origination <span class="term-muted">[live]</span> ' + link('CASE STUDY', 'case.html?p=nbfc') + ' ' + link('DEMO', 'https://nbfc-inc.vercel.app/') + '<br>' +
             '<span class="term-hl">P-03</span> Nivana .............. mental health conversational AI<br>' +
             '<span class="term-hl">P-04</span> LeetCode Wrapped .. dev data viz<br>' +
-            '<span class="term-hl">P-09</span> HP Battery Limiter . EC firmware · flagship ' + link('CASE STUDY', 'case.html?p=battery') + ' ' + link('GITHUB', 'https://github.com/SarangRao20/battery-charge-limiter')),
+            '<span class="term-hl">P-09</span> HP Battery Limiter . EC firmware · flagship ' + link('CASE STUDY', 'case.html?p=battery') + ' ' + link('GITHUB', 'https://github.com/SarangRao20/battery-charge-limiter') + '<br>' +
+            '<span class="term-hl">P-10</span> First Principles ...... local-first engineering prep ' + link('CASE STUDY', 'work/first-principles.html') + '<br>'),
         skills: () => out(
             '<span class="term-hl">LANGUAGES</span> Python · C++ · SQL · JS/TS<br>' +
             '<span class="term-hl">AI/ML</span> LangGraph · Gemini API · RAG · LLM orchestration · OpenCV · YOLO · OCR<br>' +
@@ -1115,6 +1127,15 @@ function setupTheme() {
         if (meta) meta.setAttribute('content', mode === 'dark' ? '#101116' : '#F2F1EB');
     };
     apply(root.getAttribute('data-theme') || 'light', false);
+    function syncSavedTheme() {
+        try {
+            const saved = localStorage.getItem('sr-theme');
+            const mode = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            apply(mode, false);
+        } catch (e) { /* private mode */ }
+    }
+    window.addEventListener('pageshow', event => { if (event.persisted) syncSavedTheme(); });
+    window.addEventListener('storage', event => { if (event.key === 'sr-theme') syncSavedTheme(); });
     btn.addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('sr-theme', next); } catch (e) { /* private mode */ }

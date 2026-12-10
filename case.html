@@ -4,28 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F5F3EC">
   <title>Case studies — Sarang Rao</title>
   <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="editorial.css">
   <script>
     const studies = new Map([
       ['elysia', 'work/elysia.html'],
       ['nbfc', 'work/nbfc.html'],
       ['battery', 'work/battery.html'],
+      ['first-principles', 'work/first-principles.html'],
     ]);
-    const destination = studies.get(new URLSearchParams(location.search).get('p'));
-    if (destination) location.replace(destination);
+    const slug = new URLSearchParams(location.search).get('p') || 'elysia';
+    const destination = studies.get(slug);
+    if (destination) location.replace(destination + location.hash);
   </script>
+  <script src="case-theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="article.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
-  <main class="work-section wrap">
-    <div class="section-heading"><h1>Case studies<span>.</span></h1></div>
-    <ul class="archive-list">
+<body class="case-page">
+  <header class="topbar case-topbar">
+    <a class="topbar-id mono" href="./">SARANG.RAO</a>
+    <button class="theme-btn mono" id="theme-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">DARK</button>
+  </header>
+  <main class="wrap case-index">
+    <h1>Case studies</h1>
+    <ul>
       <li><a href="work/elysia.html">Elysia-AI</a></li>
       <li><a href="work/nbfc.html">FinServe NBFC</a></li>
       <li><a href="work/battery.html">Battery Charge Limiter</a></li>
+      <li><a href="work/first-principles.html">First Principles</a></li>
     </ul>
-    <p><a href="./#projects">Back to selected work</a></p>
+    <a href="./#projects" class="text-link mono">← Back to work</a>
   </main>
 </body>
 </html>
