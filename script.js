@@ -28,7 +28,7 @@ const data = {
             category: 'AI AGENTS',
             caseStudy: 'elysia',
             subtitle: 'Real-time voice AI desktop assistant · Solo project',
-            description: 'Built a real-time voice AI assistant using Gemini Live API with bidirectional audio streaming, wake word detection, screen sharing, and text fallback across a 3-process architecture. ~110 tools across 21 modules covering browser automation, file system, terminal, system control, clipboard, OCR, and Google integrations — with persistent memory, canvas visualizer, and video character states.',
+            description: 'Gemini Live API voice assistant with bidirectional audio, wake word, and screen sharing across a 3-process architecture (React, Node, Python) — 110+ tools across 21 modules and 4 OS backends.',
             metrics: [
                 { v: '110+', k: 'TOOLS' },
                 { v: '3', k: 'PROCESS ARCH' },
@@ -49,7 +49,7 @@ const data = {
             category: 'TOOLS & SYSTEMS',
             caseStudy: 'battery',
             subtitle: 'Hardware charge thresholds · Open source',
-            description: 'Reverse-engineered HP EC firmware to control battery charge limits — a safety fix shared openly for the community.',
+            description: 'Reverse-engineered HP Embedded Controller (EC) firmware registers to enforce hardware-level battery charge limits on Windows and Arch Linux — shared openly as a community safety fix.',
             tags: ['Embedded Controller', 'ACPI', 'Windows', 'Arch Linux'],
             links: [
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/battery-charge-limiter' }
@@ -72,7 +72,7 @@ const data = {
             category: 'AI AGENTS',
             caseStudy: 'nbfc',
             subtitle: 'Multi-agent loan origination · Team lead',
-            description: 'Led a team building a multi-agent loan origination system using LangGraph connecting KYC, fraud detection, underwriting, and sanction agents with structured state passing. Gemini Vision and OCR for financial document extraction with confidence-based validation and manual review fallback. FastAPI + MongoDB + Redis on Vercel with CI/CD.',
+            description: 'LangGraph multi-agent pipeline connecting KYC, fraud detection, underwriting, and sanction agents with Gemini Vision + OCR document extraction, Redis state caching, and MongoDB.',
             metrics: [
                 { v: '4', k: 'AGENT TYPES' },
                 { v: 'OCR', k: 'VISION PARSER' },
@@ -180,7 +180,7 @@ const data = {
         { group: 'AI / ML', items: ['LangGraph', 'LangChain', 'Gemini API', 'LLM Orchestration', 'Prompt Engineering', 'RAG', 'OpenCV', 'YOLO', 'OCR'] },
         { group: 'BACKEND', items: ['FastAPI', 'Flask', 'REST APIs', 'Celery', 'PostgreSQL', 'MongoDB', 'Redis', 'SQLAlchemy'] },
         { group: 'FRONTEND', items: ['React', 'Vue.js', 'TypeScript', 'Tailwind CSS'] },
-        { group: 'TOOLS & SYSTEMS', items: ['Git', 'Linux', 'Docker', 'Google ADK', 'Groq', 'Playwright', 'SQLAlchemy', 'JWT'] }
+        { group: 'TOOLS & SYSTEMS', items: ['Git', 'Linux', 'Docker', 'Google ADK', 'Groq', 'Playwright', 'Swagger', 'JWT'] }
     ],
     benchmarks: [
         { value: 2, suffix: '', label: 'IDEATHON WINS' },
@@ -217,28 +217,87 @@ function renderExperience() {
     `).join('');
 }
 
+function projectDeckBg(p) {
+    const imgs = {
+        elysia: 'assets/editorial/elysia-frame.jpg',
+        battery: 'assets/editorial/battery-proof.png',
+        'first-principles': 'assets/editorial/first-principles-banner.jpg'
+    };
+    if (imgs[p.caseStudy]) {
+        return `<img class="deck-bg" loading="lazy" src="${imgs[p.caseStudy]}" alt="">`;
+    }
+    return `<div class="deck-bg deck-bg-dag" aria-hidden="true">
+        <div class="cover-dag mono">
+            <div class="dag-node"><span>KYC</span><em>0.98</em></div>
+            <i class="dag-arrow">→</i>
+            <div class="dag-node"><span>FRAUD</span><em>0.96</em></div>
+            <i class="dag-arrow">→</i>
+            <div class="dag-node"><span>UNDERWRITE</span><em>0.94</em></div>
+            <i class="dag-arrow">→</i>
+            <div class="dag-node is-pass"><span>SANCTION</span><em>PASS</em></div>
+        </div>
+    </div>`;
+}
+
 function renderFeatured() {
     const el = document.getElementById('featured-grid');
     if (!el) return;
-    el.innerHTML = data.featuredProjects.map((p, i) => `
-        <article class="feat-card reveal">
-            <header class="feat-head">
-                <span class="feat-id mono">P-${String(i + 1).padStart(2, '0')}</span>
-                <h3 class="feat-title">${p.title}</h3>
-                ${p.subtitle ? `<p class="feat-sub mono">${p.subtitle}</p>` : ''}
-            </header>
-            <p class="feat-desc">${p.description}</p>
-            <footer class="feat-foot">
-                <div class="tag-row">${p.tags.map(t => `<span class="tag mono">${t}</span>`).join('')}</div>
-                <div class="link-row">${p.caseStudy ?
-                    `<a class="text-link mono" href="work/${p.caseStudy}.html">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
-                    `<a class="text-link mono" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>`).join('')}</div>
-            </footer>
-        </article>
-    `).join('');
+    const deckMeta = {
+        elysia: { badge: 'Solo Flagship', railTitle: 'Elysia-AI', railSub: 'Real-Time Voice AI', stats: [['110+', 'Tools'], ['3-Proc', 'Architecture'], ['4 OS', 'Backends']], glass: ['Gemini Live', '110+ Tools', 'WebSockets', '4 OS Backends'] },
+        battery: { badge: 'Open Source', railTitle: 'HP Limiter', railSub: 'EC Firmware Hack', stats: [['80%', 'Charge Cap'], ['ACPI', 'EC Registers'], ['2 OS', 'Win + Arch']], glass: ['EC 0x3E', 'ACPI', 'Windows', 'Arch Linux'] },
+        'first-principles': { badge: 'Open Source', railTitle: '1st Principles', railSub: 'DSA & Systems Lab', stats: [['31', 'Backend Labs'], ['DSA', 'Templates'], ['CLI', 'Local-First']], glass: ['DSA Sheets', 'System Design', '31 Labs', 'Terminal CLI'] },
+        nbfc: { badge: 'Team Lead', railTitle: 'FinServe NBFC', railSub: 'Multi-Agent Loan', stats: [['4', 'LangGraph Agents'], ['OCR', 'Gemini Vision'], ['Live', 'Vercel CI/CD']], glass: ['LangGraph', 'Gemini Vision', 'FastAPI', 'Redis + Mongo'] }
+    };
+
+    el.innerHTML = `
+        <div class="deck-stage" id="deck-stage" role="region" aria-label="Featured projects showcase">
+            <div class="deck-track">
+                ${data.featuredProjects.map((p, i) => {
+                    const m = deckMeta[p.caseStudy] || { badge: p.category, railTitle: p.title, railSub: p.category, stats: [], glass: p.tags.slice(0, 4) };
+                    return `
+                    <article class="deck-card${i === 0 ? ' is-active' : ''}" data-idx="${i}">
+                        <div class="deck-main">
+                            <div class="deck-media">
+                                ${projectDeckBg(p)}
+                                <div class="deck-media-fade" aria-hidden="true"></div>
+                                <span class="deck-pid mono">P-0${i + 1} · ${m.badge.toUpperCase()}</span>
+                                <div class="deck-ext">
+                                    ${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="deck-icon-link mono">${l.name}</a>`).join('')}
+                                </div>
+                            </div>
+                            <div class="deck-body">
+                                <div class="deck-head">
+                                    <div>
+                                        <h3 class="deck-title">${p.title}</h3>
+                                        <p class="deck-sub mono">${p.subtitle || m.railSub}</p>
+                                    </div>
+                                    <div class="deck-chips mono">
+                                        ${m.glass.map(g => `<span class="deck-chip">${g}</span>`).join('')}
+                                    </div>
+                                </div>
+                                <p class="deck-desc">${p.description}</p>
+                                <div class="deck-foot">
+                                    <div class="deck-stats">
+                                        ${m.stats.map(([val, lbl]) => `<div class="deck-stat"><strong>${val}</strong><span class="mono">${lbl}</span></div>`).join('')}
+                                    </div>
+                                    <a class="deck-cta mono" href="work/${p.caseStudy}.html">Case Study →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>`;
+                }).join('')}
+            </div>
+            <div class="deck-controls">
+                <button type="button" class="deck-nav mono" id="deck-prev" aria-label="Previous project">← PREV</button>
+                <div class="deck-dots" id="deck-dots">
+                    ${data.featuredProjects.map((p, i) => `<button type="button" class="deck-dot${i === 0 ? ' is-on' : ''}" data-idx="${i}" aria-label="Show ${p.title}"></button>`).join('')}
+                </div>
+                <button type="button" class="deck-nav mono" id="deck-next" aria-label="Next project">NEXT →</button>
+            </div>
+        </div>
+    `;
     const count = document.getElementById('more-count');
     if (count) count.textContent = data.additionalProjects.length + ' SYSTEMS';
-    setupReveals(el);
 }
 
 function renderMore() {
@@ -292,13 +351,19 @@ function setupReveals(root = document) {
     }
     const obs = new IntersectionObserver(entries => {
         entries.forEach(e => {
-            if (e.isIntersecting) {
+            if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) {
                 e.target.classList.add('in');
                 obs.unobserve(e.target);
             }
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-    els.forEach(el => obs.observe(el));
+    }, { threshold: 0.01, rootMargin: '120px 0px 120px 0px' });
+    els.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
+            el.classList.add('in');
+        } else {
+            obs.observe(el);
+        }
+    });
 }
 
 function setupSpecCard() {
@@ -307,7 +372,7 @@ function setupSpecCard() {
         rows.forEach(r => r.classList.add('in'));
         return;
     }
-    rows.forEach((r, i) => setTimeout(() => r.classList.add('in'), 250 + i * 140));
+    rows.forEach((r, i) => setTimeout(() => r.classList.add('in'), 60 + i * 55));
 }
 
 function setupCounters() {
@@ -342,8 +407,17 @@ function setupNav() {
     const menuBtn = document.getElementById('menu-btn');
     const nav = document.getElementById('topbar-nav');
 
+    let lastY = window.scrollY;
     window.addEventListener('scroll', () => {
-        topbar.classList.toggle('scrolled', window.scrollY > 24);
+        const y = window.scrollY;
+        topbar.classList.toggle('scrolled', y > 24);
+        const menuOpen = nav.classList.contains('open');
+        if (!menuOpen && y > 120 && y > lastY + 4) {
+            topbar.classList.add('is-hidden');
+        } else if (y < lastY - 4 || y <= 80) {
+            topbar.classList.remove('is-hidden');
+        }
+        lastY = y;
     }, { passive: true });
 
     menuBtn.addEventListener('click', () => {
@@ -634,35 +708,7 @@ function setupMagnetic() {
     });
 }
 
-// Move the illustrated irises toward a pointer inside the hero.
-function setupPortraitGaze() {
-    const portrait = document.getElementById('hero-portrait');
-    if (!portrait) return;
-    const wrap = portrait.parentElement;
-    const hero = portrait.closest('.hero');
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const reset = () => {
-        portrait.style.removeProperty('--gaze-x');
-        portrait.style.removeProperty('--gaze-y');
-    };
-    const look = event => {
-        if (preference.matches || (event.pointerType === 'touch' && !portrait.contains(event.target))) return;
-        const bounds = wrap.getBoundingClientRect();
-        const x = (event.clientX - bounds.left - bounds.width * .506) / Math.max(72, bounds.width * .44);
-        const y = (event.clientY - bounds.top - bounds.height * .295) / Math.max(70, bounds.height * .37);
-        const limit = Math.max(1, Math.hypot(x, y));
-        portrait.style.setProperty('--gaze-x', (x / limit).toFixed(3));
-        portrait.style.setProperty('--gaze-y', (y / limit).toFixed(3));
-    };
-    hero.addEventListener('pointermove', look, { passive: true });
-    hero.addEventListener('pointerdown', look, { passive: true });
-    hero.addEventListener('pointerleave', reset);
-    hero.addEventListener('pointercancel', reset);
-    hero.addEventListener('pointerup', event => { if (event.pointerType === 'touch') reset(); });
-    window.addEventListener('blur', reset);
-    preference.addEventListener('change', reset);
-}
-
+// Animate the portrait around the collar with independent gaze tracking.
 // Pointer-following spotlight glow across the page
 function setupSpotlight() {
     const sp = document.getElementById('spotlight');
@@ -686,6 +732,7 @@ function setupSectionTracker() {
     const update = () => {
         raf = null;
         const st = window.scrollY;
+        document.documentElement.classList.toggle('past-hero', st > window.innerHeight * 0.55);
         let next = 0;
         sections.forEach((s, i) => { if (s.offsetTop - 160 <= st) next = i; });
         if (next !== cur) { cur = next; label.textContent = '§' + String(next + 1).padStart(2, '0'); }
@@ -696,15 +743,111 @@ function setupSectionTracker() {
     update();
 }
 
-// Cursor-positioned glow inside featured cards
+// 3D Fanned Card Deck Carousel (like the reference video: glide, scale, z-index fan + auto-orbit)
+function setupCardStack() {
+    const stage = document.getElementById('deck-stage');
+    if (!stage) return;
+    const cards = Array.from(stage.querySelectorAll('.deck-card'));
+    const dots = Array.from(stage.querySelectorAll('.deck-dot'));
+    const n = cards.length;
+    if (!n) return;
+
+    let active = 0;
+    let timer = 0;
+
+    function layout() {
+        cards.forEach((card, i) => {
+            let offset = i - active;
+            if (offset > n / 2) offset -= n;
+            if (offset < -n / 2) offset += n;
+
+            card.classList.remove('pos-center', 'pos-left', 'pos-right', 'pos-back', 'is-active');
+            if (offset === 0) {
+                card.classList.add('pos-center', 'is-active');
+            } else if (offset === -1) {
+                card.classList.add('pos-left');
+            } else if (offset === 1) {
+                card.classList.add('pos-right');
+            } else {
+                card.classList.add('pos-back');
+            }
+        });
+        dots.forEach((d, i) => d.classList.toggle('is-on', i === active));
+    }
+
+    function go(nextIdx) {
+        active = ((nextIdx % n) + n) % n;
+        layout();
+    }
+
+    function startAuto() {
+        if (reducedMotion || timer) return;
+        timer = window.setInterval(() => go(active + 1), 3600);
+    }
+    function stopAuto() {
+        if (timer) {
+            clearInterval(timer);
+            timer = 0;
+        }
+    }
+
+    cards.forEach((card, i) => {
+        card.addEventListener('click', e => {
+            if (i !== active) {
+                e.preventDefault();
+                go(i);
+            }
+        });
+    });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+    stage.querySelector('#deck-prev')?.addEventListener('click', () => go(active - 1));
+    stage.querySelector('#deck-next')?.addEventListener('click', () => go(active + 1));
+
+    stage.addEventListener('pointerenter', stopAuto);
+    stage.addEventListener('pointerleave', startAuto);
+
+    // Scroll / wheel over the card deck advances or rewinds cards smoothly
+    let wheelLock = 0;
+    stage.addEventListener('wheel', e => {
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 18) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now - wheelLock < 420) return;
+        wheelLock = now;
+        go(delta > 0 ? active + 1 : active - 1);
+    }, { passive: false });
+
+    // Touch swipe support on mobile
+    let touchX = 0;
+    stage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) go(dx < 0 ? active + 1 : active - 1);
+    }, { passive: true });
+
+    layout();
+    startAuto();
+}
+
+// Spring-physics 3D tilt on the active center deck card
 function setupCardGlow() {
     if (!finePointer || reducedMotion) return;
-    document.querySelectorAll('.feat-card').forEach(card => {
+    document.querySelectorAll('.deck-card').forEach(card => {
         card.addEventListener('pointermove', e => {
+            if (!card.classList.contains('is-active')) return;
             const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
-            card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            const ty = ((px - 0.5) * 9).toFixed(2);
+            const tx = ((0.5 - py) * 7).toFixed(2);
+            card.style.setProperty('--tilt-x', `${tx}deg`);
+            card.style.setProperty('--tilt-y', `${ty}deg`);
         }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+            card.style.removeProperty('--tilt-x');
+            card.style.removeProperty('--tilt-y');
+        });
     });
 }
 
@@ -1264,7 +1407,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setupScrolling();
     setupCtaTip();
     setupMagnetic();
-    setupPortraitGaze();
+
+    setupCardStack();
     setupCardGlow();
     setupSpotlight();
     setupSectionTracker();

@@ -95,9 +95,10 @@
     </script>
 
     <!-- Styles & Scripts -->
-    <link rel="stylesheet" href="style.css">
-    <script defer src="script.js"></script>
-    <script defer src="os.js"></script>
+    <link rel="stylesheet" href="style.css?v=revamp9">
+    <script defer src="script.js?v=revamp9"></script>
+    <script defer src="portrait-motion.js?v=revamp9"></script>
+    <script defer src="os.js?v=revamp9"></script>
 
     <!-- Fonts: Archivo (variable width) for display + body, IBM Plex Mono for data -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,6 +170,11 @@
 
         <!-- ===== HERO / MODEL CARD ===== -->
         <section class="hero" aria-label="Introduction">
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-portrait-reveal">
+                    <img class="hero-portrait" id="hero-portrait" data-portrait="kurta" src="Images/portrait-studies/kurta.webp" alt="" width="1254" height="1254" fetchpriority="high">
+                </div>
+            </div>
             <div class="wrap">
                 <p class="hero-eyebrow mono" data-scramble>TECHNICAL SPECIFICATION · HUMAN, GENERALLY CAPABLE</p>
                 <h1 class="hero-name" id="hero-name" aria-label="Sarang Rao">Sarang<br>Rao</h1>
@@ -176,11 +182,11 @@
                 <div class="hero-grid">
                     <div class="spec-card" id="spec-card">
                         <div class="spec-row">
-                            <span class="spec-key mono">CLASS</span>
+                            <span class="spec-key mono">ROLE</span>
                             <span class="spec-val">AI/ML Engineer — production systems, end to end</span>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-key mono">TRAINING</span>
+                            <span class="spec-key mono">EDUCATION</span>
                             <span class="spec-val is-stack">
                                 <span class="spec-line">
                                     <span>B.Tech E&amp;CE — PICT Pune</span>
@@ -193,11 +199,11 @@
                             </span>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-key mono">MODALITIES</span>
+                            <span class="spec-key mono">FOCUS</span>
                             <span class="spec-val">Multi-agent orchestration · RAG · LLM pipelines · Computer vision</span>
                         </div>
                         <div class="spec-row">
-                            <span class="spec-key mono">DEPLOYED AT</span>
+                            <span class="spec-key mono">SHIPPED</span>
                             <span class="spec-val">TenancyPassport · FinServe NBFC · Nivana · Elysia-AI</span>
                         </div>
                         <div class="spec-row">
@@ -207,14 +213,6 @@
                         <div class="spec-row">
                             <span class="spec-key mono">STATUS</span>
                             <span class="spec-val"><span class="dot" aria-hidden="true"></span>AI Team Lead @ TenancyPassport</span>
-                        </div>
-                    </div>
-
-                    <div class="hero-portrait-wrap">
-                        <div class="hero-portrait" id="hero-portrait">
-                            <img src="Images/sarang-hero-cutout.webp" alt="Illustration of Sarang Rao in glasses and a blue shirt" width="960" height="960" fetchpriority="high">
-                            <span class="portrait-eye portrait-eye-left" aria-hidden="true"><span></span></span>
-                            <span class="portrait-eye portrait-eye-right" aria-hidden="true"><span></span></span>
                         </div>
                     </div>
                 </div>
@@ -312,7 +310,6 @@
                 <header class="sec-head">
                     <span class="sec-num mono" data-scramble>§ 02</span>
                     <h2 class="sec-title">Experience</h2>
-                    <p class="sec-sub">Most recent first. Status tags are accurate.</p>
                 </header>
                 <ol class="log" id="experience-log"><!-- populated by script.js --></ol>
                 <noscript>
@@ -330,7 +327,7 @@
                 <header class="sec-head">
                     <span class="sec-num mono" data-scramble>§ 03</span>
                     <h2 class="sec-title">Projects</h2>
-                    <p class="sec-sub">Selected systems — with proof where it exists, and none invented where it doesn't.</p>
+                    <p class="sec-sub">Explore how each project works in its interactive case study.</p>
                 </header>
                 <div class="feat-grid" id="featured-grid"><!-- populated by script.js --></div>
 
@@ -358,7 +355,7 @@
                 <header class="sec-head">
                     <span class="sec-num mono" data-scramble>§ 05</span>
                     <h2 class="sec-title">Achievements</h2>
-                    <p class="sec-sub">Ideathon wins &amp; scholarships — with proof where it exists.</p>
+                    <p class="sec-sub">Ideathon wins &amp; scholarships.</p>
                 </header>
                 <div class="cites">
                     <article class="cite reveal">

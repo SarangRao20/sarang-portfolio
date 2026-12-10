@@ -451,7 +451,6 @@
                             `<button class="os-set-swatch is-${a}${a === accent ? ' is-on' : ''}" data-a="${a}" aria-label="accent ${a}"
                                 style="background:${({ blue: '#1F31D6', green: '#0D9A58', coral: '#E05233', purple: '#7C3AED', lime: '#2F9E3F' })[a]}"></button>`).join('')}</div></div>
                     <div class="os-set-row"><span class="os-set-label">WALLPAPER</span>${seg(['GRID', 'PULSE', 'CODE'], wall.toUpperCase(), 'wall')}</div>
-                    <div class="os-set-row"><span class="os-set-label">MATRIX RAIN</span>${seg(['ON', 'OFF'], SET.get('rain', '1') === '1' ? 'ON' : 'OFF', 'rain')}</div>
                     <div class="os-set-row"><span class="os-set-label">STARTUP SOUND</span>${seg(['ON', 'OFF'], SND.isOn() ? 'ON' : 'OFF', 'sound')}</div>
                     <div class="os-set-row"><span class="os-set-label">CRT SCANLINES</span>${seg(['ON', 'OFF'], SET.get('crt', '0') === '1' ? 'ON' : 'OFF', 'crt')}</div>
                     <div class="os-set-row"><span class="os-set-label">DIM ROOM</span>${seg(['ON', 'OFF'], SET.get('dim', '0') === '1' ? 'ON' : 'OFF', 'dim')}</div>
@@ -467,7 +466,6 @@
                             b.classList.add('is-on');
                             if (key === 'theme') applyTheme(v.toLowerCase());
                             else if (key === 'wallpaper') applyWall(v.toLowerCase());
-                            else if (key === 'matrixrain') { SET.set('rain', v === 'ON' ? '1' : '0'); applyFX(); }
                             else if (key === 'startupsound') SND.setOn(v === 'ON');
                             else if (key === 'crtscanlines') { SET.set('crt', v === 'ON' ? '1' : '0'); applyFX(); }
                             else if (key === 'dimroom') { SET.set('dim', v === 'ON' ? '1' : '0'); applyFX(); }
@@ -1052,12 +1050,7 @@ const ALL_APPS = DESKTOP.concat(['guide', 'paint', 'calculator']);
         document.getElementById('os-crt').hidden = SET.get('crt', '0') !== '1';
         document.getElementById('os-dim').hidden = SET.get('dim', '0') !== '1';
         const rain = document.getElementById('os-rain');
-        if (!rain) return;
-        if (SET.get('rain', '1') !== '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            if (RAIN.stop) RAIN.stop();
-        } else {
-            RAIN.start();
-        }
+        if (rain) rain.hidden = true;
     }
     /* Live re-apply bridge for the CLASSIC terminal (theme/accent/wall/fx set outside the OS) */
     window.OSFX = function OSEFX() {
@@ -1069,7 +1062,9 @@ const ALL_APPS = DESKTOP.concat(['guide', 'paint', 'calculator']);
         const wc = document.getElementById('os-wclock');
         if (wc) wc.hidden = SET.get('clock', '1') !== '1';
     };
-    const RAIN = (() => {
+    const RAIN = { start() {}, stop() {} };
+    /* Unused legacy rain stub kept only to avoid breaking any external callers */
+    if (false) (() => {
         const cv = document.getElementById('os-rain');
         const ctx = cv ? cv.getContext('2d') : null;
         const FS = 14;
