@@ -55,6 +55,7 @@ function setupFlow(flow) {
   const forward = ui.querySelector('[data-forward]');
   let current = 0;
   let step = 0;
+  let readoutMotion;
 
   const scenarioButtons = scenarios.map((scenario, index) => {
     const button = document.createElement('button');
@@ -75,6 +76,12 @@ function setupFlow(flow) {
     const content = steps[step];
     title.textContent = content.title;
     text.textContent = content.text;
+    if (window.Motion && document.documentElement.dataset.motion === 'on') {
+      readoutMotion?.cancel();
+      readoutMotion = window.Motion.animate(ui.querySelector('.flow-readout'), { opacity: [.45, 1], y: [9, 0] }, {
+        duration: .32, ease: [.22, 1, .36, 1],
+      });
+    }
     progress.style.width = ((step + 1) / steps.length * 100) + '%';
     back.disabled = step === 0;
     forward.disabled = step === steps.length - 1;

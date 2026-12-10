@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>First Principles — Sarang Rao</title>
   <meta name="description" content="A local-first workspace for DSA practice, system design, and backend engineering. Built around remembering how things work.">
-  <meta name="theme-color" content="#171b16">
+  <meta name="theme-color" content="#0b0b16">
   <meta property="og:type" content="article">
   <meta property="og:title" content="First Principles — Sarang Rao">
   <meta property="og:description" content="A local-first workspace for DSA practice, system design, and backend engineering. Built around remembering how things work.">
@@ -14,6 +14,7 @@
   <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../editorial.css">
   <link rel="stylesheet" href="../article.css">
+  <script src="../assets/vendor/motion-12.40.0.js" defer></script>
   <script src="../site.js" defer></script>
   <script src="../article.js" defer></script>
 </head>
@@ -24,15 +25,15 @@
     <header class="site-header wrap">
       <a class="wordmark" href="../" aria-label="Sarang Rao home"><span class="mark">SR</span><span>Sarang Rao</span></a>
       <nav class="nav" aria-label="Main navigation"><a href="../#projects">Work</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
-      <a class="header-action" href="../assets/sarang-rao-resume.pdf" download>Résumé <span aria-hidden="true">↗</span></a>
+      <a class="header-action" href="../#resumes">Résumés <span aria-hidden="true">↗</span></a>
     </header>
     <div class="article-hero wrap">
-      <div class="article-hero-copy">
+      <div class="article-hero-copy" data-article-hero>
         <a class="backlink" href="../#projects">← All work</a>
         <p class="eyebrow">OPEN SOURCE / ENGINEERING EDUCATION</p>
         <h1 id="article-title">First Principles</h1>
         <p class="article-lead">A local-first workspace for DSA practice, system design, and backend engineering. Built around remembering how things work.</p>
-        <div class="article-actions"><a class="pill" href="https://sarangrao20.github.io/first-principles/">Open workspace <span aria-hidden="true">↗</span></a><a class="pill" href="https://github.com/SarangRao20/first-principles">Source code <span aria-hidden="true">↗</span></a></div>
+        <div class="article-actions"><a class="pill" href="#walkthrough">Try the progress tracker <span aria-hidden="true">↓</span></a><a class="pill" href="https://sarangrao20.github.io/first-principles/">Open workspace <span aria-hidden="true">↗</span></a><a class="pill" href="https://github.com/SarangRao20/first-principles">Source code <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="article-cover art-first"><img src="../assets/editorial/first-principles.webp" width="1300" height="813" alt="The First Principles DSA tracker in dark mode"><span class="art-caption">FIRST PRINCIPLES / DSA TRACKER</span></div>
     </div>
@@ -47,15 +48,15 @@
     </aside>
     <article class="article-content" aria-labelledby="article-title">
       <section class="article-section" id="why">
-        <h2>Why I built it</h2>
+        <h2 data-reveal>Why I built it</h2>
 <p>My interview prep was spread across problem sheets, Python notes, backend articles, and tabs I kept reopening. I wanted the problem, the approach I tried, and the next thing to learn in the same place.</p>
 <p>The tracker lets a brute-force solution count as progress. I can save why it worked, come back to improve it, and upgrade its status when I understand the better approach. Behind that small design choice is the way I actually learn most algorithms.</p>
       </section>
 
       <section class="article-section" id="practice">
-        <h2>Two passes at a problem</h2>
+        <h2 data-reveal>Two passes at a problem</h2>
 <p>Try tracking a sample problem below. First Principles counts the problem once toward the day’s progress, even if you later upgrade it from brute force to optimal.</p>
-<div class="practice-lab" data-practice>
+<div id="walkthrough" class="practice-lab" data-practice>
   <h3>Cheapest Flights Within K Stops</h3>
   <p>Start with a working approach, then revisit how the number of stops changes the search.</p>
   <div class="lab-controls" hidden>
@@ -68,19 +69,19 @@
       </section>
 
       <section class="article-section" id="lessons">
-        <h2>Lessons that move</h2>
+        <h2 data-reveal>Lessons that move</h2>
 <p>The backend chapters use interactive diagrams and an English/Hinglish switch. A lesson can follow a request across a client, a cache, and a database. The system design scale lab compares what adding a cache, replicas, or shards does under increasing traffic. There’s also an incident lab about diagnosing why a service is down.</p>
-<figure class="article-figure"><img src="../assets/editorial/first-principles-http.webp" loading="lazy" width="1200" height="750" alt="Backend lesson showing an interactive HTTP request flow"><figcaption>The HTTP chapter in First Principles.</figcaption></figure>
+<figure class="article-figure" data-reveal><img src="../assets/editorial/first-principles-http.webp" loading="lazy" width="1200" height="750" alt="Backend lesson showing an interactive HTTP request flow"><figcaption>The HTTP chapter in First Principles.</figcaption></figure>
       </section>
 
       <section class="article-section" id="architecture">
-        <h2>Simple enough to keep local</h2>
+        <h2 data-reveal>Simple enough to keep local</h2>
 <p>The site is static. Browser progress lives in local storage and the <code>fp</code> CLI uses a local file. If I want to share progress between them, they can both sync through a private GitHub Gist. There’s no hosted account system to run.</p>
 <p>The CLI can pick a problem, show notes, track brute or optimal attempts, and read the backend summaries. A read-only mode supports browsing material without editing progress.</p>
       </section>
 
       <section class="article-section" id="use">
-        <h2>Start learning</h2>
+        <h2 data-reveal>Start learning</h2>
 <p>Open the site, pick a DSA sheet or a backend chapter, and save an approach as you go. The project README covers local use, the terminal CLI, and optional Gist sync.</p>
 <p><a href="https://sarangrao20.github.io/first-principles/">Open First Principles ↗</a> · <a href="https://github.com/SarangRao20/first-principles#terminal-cli-fp">Read the CLI guide ↗</a></p>
       </section>

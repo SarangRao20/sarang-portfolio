@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elysia-AI — Sarang Rao</title>
   <meta name="description" content="A voice assistant that can hold a live conversation, see what you share, and work with your desktop.">
-  <meta name="theme-color" content="#171b16">
+  <meta name="theme-color" content="#0b0b16">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Elysia-AI — Sarang Rao">
   <meta property="og:description" content="A voice assistant that can hold a live conversation, see what you share, and work with your desktop.">
@@ -14,6 +14,7 @@
   <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../editorial.css">
   <link rel="stylesheet" href="../article.css">
+  <script src="../assets/vendor/motion-12.40.0.js" defer></script>
   <script src="../site.js" defer></script>
   <script src="../article.js" defer></script>
 </head>
@@ -24,15 +25,15 @@
     <header class="site-header wrap">
       <a class="wordmark" href="../" aria-label="Sarang Rao home"><span class="mark">SR</span><span>Sarang Rao</span></a>
       <nav class="nav" aria-label="Main navigation"><a href="../#projects">Work</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
-      <a class="header-action" href="../assets/sarang-rao-resume.pdf" download>Résumé <span aria-hidden="true">↗</span></a>
+      <a class="header-action" href="../#resumes">Résumés <span aria-hidden="true">↗</span></a>
     </header>
     <div class="article-hero wrap">
-      <div class="article-hero-copy">
+      <div class="article-hero-copy" data-article-hero>
         <a class="backlink" href="../#projects">← All work</a>
         <p class="eyebrow">SOLO PROJECT / REAL-TIME VOICE</p>
         <h1 id="article-title">Elysia-AI</h1>
         <p class="article-lead">A voice assistant that can hold a live conversation, see what you share, and work with your desktop.</p>
-        <div class="article-actions"><a class="pill" href="https://github.com/SarangRao20/Elysia-AI">Source code <span aria-hidden="true">↗</span></a></div>
+        <div class="article-actions"><a class="pill" href="#walkthrough">Follow a voice turn <span aria-hidden="true">↓</span></a><a class="pill" href="https://github.com/SarangRao20/Elysia-AI">Source code <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="article-cover art-elysia"><div class="orb-grid" aria-hidden="true"></div><img src="../assets/editorial/elysia-orb.webp" width="500" height="500" alt="Elysia’s orb visualizer"><span class="art-caption">ELYSIA / ORB MODE</span></div>
     </div>
@@ -47,17 +48,17 @@
     </aside>
     <article class="article-content" aria-labelledby="article-title">
       <section class="article-section" id="why">
-        <h2>Why I built it</h2>
+        <h2 data-reveal>Why I built it</h2>
 <p>I wanted a desktop assistant I could talk to while doing something else. A typical voice demo goes quiet while it waits for a full recording, a response, or an action. I wanted to keep the session open, let the interface show what was happening, and let the assistant use local tools when I asked it to.</p>
 <p>I built Elysia as a solo project. The useful scenarios drove the design. I could ask about what was on my screen, use the browser agent in a separate window, or set a reminder and get back to my work. There’s also a text input for situations where speaking is inconvenient or the microphone fails.</p>
       </section>
 
       <section class="article-section" id="architecture">
-        <h2>The three processes</h2>
+        <h2 data-reveal>The three processes</h2>
 <p>The <strong>React interface</strong> handles microphone capture, screen sharing, playback, the transcript, and the on-screen visualizer. Web Audio encodes the microphone stream. The renderer has separate states for listening, thinking, and speaking so a live session still gives the user feedback while work is in progress.</p>
 <p>The <strong>Node orchestrator</strong> sits between the browser and Gemini Live. It owns the WebSocket bridge, integrates native functions like reminders, and forwards tool calls that need operating-system access. Memory and reminders live locally. After a turn, an extraction step can add, revise, or remove structured memory entries.</p>
 <p>The <strong>Python desktop agent</strong> exposes tools over a local FastAPI endpoint. A registry maps tool names to implementations. Windows, macOS, GNOME/X11, and Wayland each get a platform backend for operations such as window management and screenshots. Playwright can manage a separate browser or attach to a developer-configured Chromium session.</p>
-<div class="architecture-strip"><span>React interface</span><span>Node / Gemini Live</span><span>Python desktop agent</span></div><div class="flow-lab" data-flow><h3>Follow a conversation</h3><p>Choose a route and step through what happens. This walkthrough uses a scripted trace.</p><div class="flow-ui" hidden></div><div class="flow-source-list">
+<div class="architecture-strip"><span>React interface</span><span>Node / Gemini Live</span><span>Python desktop agent</span></div><div id="walkthrough" class="flow-lab" data-flow><h3>Follow a conversation</h3><p>Choose a route and step through what happens. This walkthrough uses a scripted trace.</p><div class="flow-ui" hidden></div><div class="flow-source-list">
       <section data-scenario>
         <h4>Voice turn</h4>
         <ol class="flow-source">
@@ -90,14 +91,14 @@
       </section>
 
       <section class="article-section" id="problems">
-        <h2>Where it got difficult</h2>
+        <h2 data-reveal>Where it got difficult</h2>
 <h3>Keeping the browser tool predictable</h3>
 <p>The browser could run in a managed Playwright instance or attach to an existing browser over CDP. They had different startup behavior. The CDP path needed a dedicated profile and a readiness check so the agent could wait for the browser endpoint. Duplicate browser function declarations also had to be cleaned up so the model saw the same tool names that the server could execute.</p>
 <h3>Making tool calls visible</h3>
 <p>Once a model can ask for a local action, the interface needs to show the user what it wants to do. I added an explicit confirmation flow for sensitive operations, confined file actions to configured paths, and used the OS trash flow for ordinary deletion. The browser portfolio walkthrough only illustrates these boundaries.</p>
 <h3>Making the voice UI usable</h3>
 <p>Wake-word detection and microphone capture can fail independently. The settings, transcript, memory panel, and text input give the user something they can still inspect and use. The character and orb views also share state so the visual treatment stays tied to the actual session.</p>
-<figure class="article-figure">
+<figure class="article-figure" data-reveal>
   <video class="demo-video" controls playsinline preload="none" width="600" height="450" poster="../assets/editorial/elysia-orb.webp" aria-label="Silent demo of Elysia’s animated orb">
     <source src="../assets/editorial/elysia-orb.webm" type="video/webm">
   </video>
@@ -106,7 +107,7 @@
       </section>
 
       <section class="article-section" id="use">
-        <h2>Try it locally</h2>
+        <h2 data-reveal>Try it locally</h2>
 <p>You’ll need Node.js 18+, Python 3.11+, and a Gemini API key. Clone the repository, install both sets of dependencies, and configure the key locally from the environment template. Start the Node/Vite process and the Python agent in separate terminals.</p>
 <pre><code>npm install
 pip install -r agent/requirements.txt
@@ -122,7 +123,7 @@ python scripts/run_agent.py</code></pre>
       </section>
 
       <section class="article-section" id="lessons">
-        <h2>What I took from it</h2>
+        <h2 data-reveal>What I took from it</h2>
 <p>A voice assistant has several clocks running at once. Audio capture, playback, model events, and desktop actions all need room to move. Separating their responsibilities helped me track the slow part of a turn and make the UI show progress it could actually know about.</p>
 <p>The same tool name can hide four OS implementations. I’d keep the common contract small, test behavior by capability, and spend more time on the failure path for each platform before adding another tool.</p>
       </section>
