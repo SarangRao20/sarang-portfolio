@@ -649,6 +649,34 @@ function setupTilt() {
     wrap.addEventListener('pointerleave', () => { img.style.transform = ''; });
 }
 
+// Move the illustrated irises toward a pointer inside the hero.
+function setupPortraitGaze() {
+    const portrait = document.getElementById('hero-portrait');
+    if (!portrait) return;
+    const hero = portrait.closest('.hero');
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reset = () => {
+        portrait.style.removeProperty('--gaze-x');
+        portrait.style.removeProperty('--gaze-y');
+    };
+    const look = event => {
+        if (preference.matches || (event.pointerType === 'touch' && !portrait.contains(event.target))) return;
+        const bounds = portrait.getBoundingClientRect();
+        const x = (event.clientX - bounds.left - bounds.width * .513) / Math.max(72, bounds.width * .44);
+        const y = (event.clientY - bounds.top - bounds.height * .279) / Math.max(70, bounds.height * .37);
+        const limit = Math.max(1, Math.hypot(x, y));
+        portrait.style.setProperty('--gaze-x', (x / limit).toFixed(3));
+        portrait.style.setProperty('--gaze-y', (y / limit).toFixed(3));
+    };
+    hero.addEventListener('pointermove', look, { passive: true });
+    hero.addEventListener('pointerdown', look, { passive: true });
+    hero.addEventListener('pointerleave', reset);
+    hero.addEventListener('pointercancel', reset);
+    hero.addEventListener('pointerup', event => { if (event.pointerType === 'touch') reset(); });
+    window.addEventListener('blur', reset);
+    preference.addEventListener('change', reset);
+}
+
 // Pointer-following spotlight glow across the page
 function setupSpotlight() {
     const sp = document.getElementById('spotlight');
@@ -1251,6 +1279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupCtaTip();
     setupMagnetic();
     setupTilt();
+    setupPortraitGaze();
     setupCardGlow();
     setupSpotlight();
     setupSectionTracker();
