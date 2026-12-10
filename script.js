@@ -28,7 +28,7 @@ const data = {
             category: 'AI AGENTS',
             caseStudy: 'elysia',
             subtitle: 'Real-time voice AI desktop assistant · Solo project',
-            description: 'Built a real-time voice AI assistant using Gemini Live API with bidirectional audio streaming, wake word detection, screen sharing, and text fallback across a 3-process architecture. ~110 tools across 21 modules covering browser automation, file system, terminal, system control, clipboard, OCR, and Google integrations — with persistent memory, canvas visualizer, and video character states.',
+            description: 'Gemini Live API voice assistant with bidirectional audio, wake word, and screen sharing across a 3-process architecture (React, Node, Python) — 110+ tools across 21 modules and 4 OS backends.',
             metrics: [
                 { v: '110+', k: 'TOOLS' },
                 { v: '3', k: 'PROCESS ARCH' },
@@ -45,11 +45,34 @@ const data = {
             ]
         },
         {
+            title: 'HP Battery Charge Limiter',
+            category: 'TOOLS & SYSTEMS',
+            caseStudy: 'battery',
+            subtitle: 'Hardware charge thresholds · Open source',
+            description: 'Reverse-engineered HP Embedded Controller (EC) firmware registers to enforce hardware-level battery charge limits on Windows and Arch Linux — shared openly as a community safety fix.',
+            tags: ['Embedded Controller', 'ACPI', 'Windows', 'Arch Linux'],
+            links: [
+                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/battery-charge-limiter' }
+            ]
+        },
+        {
+            title: 'First Principles',
+            category: 'LEARNING TOOLS',
+            caseStudy: 'first-principles',
+            subtitle: 'Engineering prep workspace · Open source',
+            description: 'Local-first engineering prep workspace for DSA, system design, and interactive backend lessons, with a companion terminal CLI.',
+            tags: ['DSA', 'System Design', 'Backend', 'CLI'],
+            links: [
+                { name: 'LIVE DEMO ↗', url: 'https://sarangrao20.github.io/first-principles/' },
+                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/first-principles' }
+            ]
+        },
+        {
             title: 'FinServe NBFC',
             category: 'AI AGENTS',
             caseStudy: 'nbfc',
             subtitle: 'Multi-agent loan origination · Team lead',
-            description: 'Led a team building a multi-agent loan origination system using LangGraph connecting KYC, fraud detection, underwriting, and sanction agents with structured state passing. Gemini Vision and OCR for financial document extraction with confidence-based validation and manual review fallback. FastAPI + MongoDB + Redis on Vercel with CI/CD.',
+            description: 'LangGraph multi-agent pipeline connecting KYC, fraud detection, underwriting, and sanction agents with Gemini Vision + OCR document extraction, Redis state caching, and MongoDB.',
             metrics: [
                 { v: '4', k: 'AGENT TYPES' },
                 { v: 'OCR', k: 'VISION PARSER' },
@@ -65,27 +88,6 @@ const data = {
                 { name: 'LIVE DEMO ↗', url: 'https://nbfc-inc.vercel.app/' },
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/NBFC' }
             ]
-        },
-        {
-            title: 'HP Battery Charge Limiter',
-            category: 'TOOLS & SYSTEMS',
-            caseStudy: 'battery',
-            subtitle: 'EC firmware reverse engineering · Cross-platform daemon · AUR package',
-            description: 'HP ships a hidden charge-limit register (0x76) on many Pavilion models but never wires up a UI for it. Manually disassembled the ACPI DSDT table, located the register, and found the firmware resets it within 3 seconds of any write — so the daemon fights back continuously. Shipped as a one-click Windows installer with system-tray GUI and as an Arch Linux AUR package, with a community register database so owners of other HP models can replicate the discovery.',
-            metrics: [
-                { v: 'REG 0x76', k: 'MANUALLY REVERSE-ENGINEERED' },
-                { v: 'AUR', k: 'ARCH LINUX PACKAGE' },
-                { v: '15', k: 'GITHUB STARS' }
-            ],
-            shipLog: [
-                'Disassembled DSDT, mapped EC namespaces by hand — register 0x76 (BDVO), values 0x40 (auto) / 0x45 (inhibit). Zero existing public docs for this model.',
-                'Firmware resets the register in <3s — Windows daemon polls every 3s; Linux uses ACPI WMI path stable enough for 60s. Set-and-forget is not an option.',
-                'Windows: WinRing0 driver + C# GUI + Inno Setup installer with logon-persistent scheduled task. Linux: Python systemd daemon + PKGBUILD on AUR.'
-            ],
-            tags: ['Python', 'PowerShell', 'C# WinForms', 'DSDT / ACPI', 'systemd', 'AUR'],
-            links: [
-                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/battery-charge-limiter' }
-            ]
         }
     ],
 
@@ -93,8 +95,20 @@ const data = {
         {
             title: 'Nivana',
             category: 'AI AGENTS',
-            description: 'Mental health platform with an emotional vector engine tracking mood across sessions, PHQ-9/GAD-7 assessments, crisis detection with automatic escalation. Flask + PostgreSQL + Redis + Celery backend.',
-            metric: 'IDEATHON WIN',
+            subtitle: 'Mental health conversational AI · Team',
+            description: 'Built a mental health platform with an emotional vector engine tracking mood across sessions and triggering interventions on deterioration. Multi-layered AI pipeline: Ollama for local intent classification, Gemini for conversational responses, crisis detection with automatic escalation. Full stack: Flask, PostgreSQL, Redis, Celery, React.',
+            metrics: [
+                { v: 'PHQ-9', k: 'DEPRESSION' },
+                { v: 'GAD-7', k: 'ANXIETY' },
+                { v: 'ASYNC', k: 'CELERY WORKERS' }
+            ],
+            shipLog: [
+                'Emotional vector engine tracks mood across sessions; triggers interventions when signals deteriorate.',
+                'Three-layer AI pipeline: local intent (Ollama) → conversational (Gemini) → crisis detection with automatic escalation.',
+                'Shipped full stack: Flask, PostgreSQL, Redis, Celery async alerts and reports.'
+            ],
+            tags: ['Flask', 'PostgreSQL', 'Redis', 'Celery', 'Gemini API'],
+            metric: 'CONVERSATIONAL AI',
             links: [
                 { name: 'LIVE DEMO ↗', url: 'https://nivana-azure.vercel.app' },
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/Nivana' }
@@ -103,20 +117,23 @@ const data = {
         {
             title: 'LeetCode Wrapped',
             category: 'DATA VIZ',
-            description: 'Spotify Wrapped for LeetCode — FastAPI queries the GraphQL API for yearly submission stats, Redis caching for rate limits, Recharts for streak tracking and yearly retrospectives.',
-            metric: 'LIVE · VERCEL',
+            subtitle: 'Spotify Wrapped for LeetCode · Solo project',
+            description: 'Full-stack data visualization platform with FastAPI querying the LeetCode GraphQL API to aggregate yearly submission statistics: difficulty breakdowns, active days, and acceptance trends. Redis caching for rate limits, Recharts interactive charts for streak tracking and yearly retrospectives. Deployed on Vercel.',
+            metrics: [
+                { v: 'GRAPHQL', k: 'API' },
+                { v: 'REDIS', k: 'CACHED' },
+                { v: 'RECHARTS', k: 'VIZ' }
+            ],
+            shipLog: [
+                'FastAPI queries LeetCode\u2019s GraphQL API to aggregate yearly submission statistics.',
+                'Redis caching to respect API rate limits; Recharts for streak tracking and yearly retrospectives.',
+                'CI/CD on Vercel \u2014 live deploy with cached analytics pipeline.'
+            ],
+            tags: ['FastAPI', 'React', 'GraphQL', 'Redis', 'Recharts'],
+            metric: 'INTERACTIVE CHARTS',
             links: [
                 { name: 'LIVE DEMO ↗', url: 'https://leetcode-wrapped-two.vercel.app' },
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/LeetCodeWrapped' }
-            ]
-        },
-        {
-            title: 'Amazon ML Challenge 2026',
-            category: 'ML COMPETITION',
-            description: 'Business Entity Resolution — ranked 1,275 / 6,868 teams with score 0.972865. Iterative pipeline: direct-evidence LightGBM (89 features), country-level bisection calibration, 1-to-1 strict deduplication, synthetic distractor pruning.',
-            metric: 'RANK 1,275 / 6,868 · 0.972 F1',
-            links: [
-                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/AmazonML' }
             ]
         },
         {
@@ -139,25 +156,6 @@ const data = {
             ]
         },
         {
-            title: 'Aapda Awaaz',
-            category: 'VOICE AI',
-            description: 'Emergency calls in 10+ Indian languages triaged conversationally. Location resolver maps vague village names to GPS. Deduplication + deterministic severity scoring. Live site, Telegram bot, Android release.',
-            metric: 'LIVE · 10+ LANGUAGES',
-            links: [
-                { name: 'LIVE ↗', url: 'https://aapdaawaaz.duckdns.org' },
-                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/AapdaAawaz' }
-            ]
-        },
-        {
-            title: 'EY — Loan Negotiation AI',
-            category: 'AI AGENTS',
-            description: 'Conversational loan negotiation with a 5-step compliance ladder and 3-tier decisioning (auto-approve, manual review, reject). spaCy NER + Gemini for document entity extraction and verification.',
-            metric: 'HACKATHON · FINTECH',
-            links: [
-                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/EY_proto' }
-            ]
-        },
-        {
             title: 'Temple Run (Position-Based)',
             category: 'COMPUTER VISION',
             description: 'Position-based game controller using MediaPipe hand tracking and OpenCV — hand gestures drive in-game movement via grid-based finger position mapping.',
@@ -174,15 +172,6 @@ const data = {
             links: [
                 { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/Reading-hall-management' }
             ]
-        },
-        {
-            title: 'CTC / SaharaAI',
-            category: 'FULL STACK',
-            description: 'Multi-role assistive platform for PWID users — task engine, reminder manager, caregiver dashboard, voice-based interaction with speech recognition and text-to-speech for accessibility.',
-            metric: 'SOCIAL IMPACT',
-            links: [
-                { name: 'GITHUB ↗', url: 'https://github.com/SarangRao20/CTC' }
-            ]
         }
     ],
 
@@ -191,12 +180,12 @@ const data = {
         { group: 'AI / ML', items: ['LangGraph', 'LangChain', 'Gemini API', 'LLM Orchestration', 'Prompt Engineering', 'RAG', 'OpenCV', 'YOLO', 'OCR'] },
         { group: 'BACKEND', items: ['FastAPI', 'Flask', 'REST APIs', 'Celery', 'PostgreSQL', 'MongoDB', 'Redis', 'SQLAlchemy'] },
         { group: 'FRONTEND', items: ['React', 'Vue.js', 'TypeScript', 'Tailwind CSS'] },
-        { group: 'TOOLS & SYSTEMS', items: ['Git', 'Linux', 'Docker', 'Google ADK', 'Groq', 'Playwright', 'SQLAlchemy', 'JWT'] }
+        { group: 'TOOLS & SYSTEMS', items: ['Git', 'Linux', 'Docker', 'Google ADK', 'Groq', 'Playwright', 'Swagger', 'JWT'] }
     ],
     benchmarks: [
         { value: 2, suffix: '', label: 'IDEATHON WINS' },
-        { value: 1275, suffix: '', label: 'AMAZON ML RANK / 6,868 TEAMS' },
-        { value: 6, suffix: '+', label: 'HACKATHONS SHIPPED' },
+        { value: 1, suffix: '%', label: 'TOP NATIONAL · RELIANCE SCHOLAR' },
+        { value: 4, suffix: '+', label: 'PROD SYSTEMS · LIVE' },
         { value: 5, suffix: '', label: 'INTERNS LED' }
     ]
 };
@@ -228,34 +217,87 @@ function renderExperience() {
     `).join('');
 }
 
+function projectDeckBg(p) {
+    const imgs = {
+        elysia: 'assets/editorial/elysia-frame.jpg',
+        battery: 'assets/editorial/battery-proof.png',
+        'first-principles': 'assets/editorial/first-principles-banner.jpg'
+    };
+    if (imgs[p.caseStudy]) {
+        return `<img class="deck-bg" loading="lazy" src="${imgs[p.caseStudy]}" alt="">`;
+    }
+    return `<div class="deck-bg deck-bg-dag" aria-hidden="true">
+        <div class="cover-dag mono">
+            <div class="dag-node"><span>KYC</span><em>0.98</em></div>
+            <i class="dag-arrow">→</i>
+            <div class="dag-node"><span>FRAUD</span><em>0.96</em></div>
+            <i class="dag-arrow">→</i>
+            <div class="dag-node"><span>UNDERWRITE</span><em>0.94</em></div>
+            <i class="dag-arrow">→</i>
+            <div class="dag-node is-pass"><span>SANCTION</span><em>PASS</em></div>
+        </div>
+    </div>`;
+}
+
 function renderFeatured() {
     const el = document.getElementById('featured-grid');
     if (!el) return;
-    el.innerHTML = data.featuredProjects.map((p, i) => `
-        <article class="feat-card reveal${i === 0 ? ' is-flagship' : ''}">
-            <header class="feat-head">
-                <div class="feat-head-top">
-                    <span class="feat-id mono">P-${String(i + 1).padStart(2, '0')}</span>
-                    <span class="more-cat mono">${p.category}</span>
+    const deckMeta = {
+        elysia: { badge: 'Solo Flagship', railTitle: 'Elysia-AI', railSub: 'Real-Time Voice AI', stats: [['110+', 'Tools'], ['3-Proc', 'Architecture'], ['4 OS', 'Backends']], glass: ['Gemini Live', '110+ Tools', 'WebSockets', '4 OS Backends'] },
+        battery: { badge: 'Open Source', railTitle: 'HP Limiter', railSub: 'EC Firmware Hack', stats: [['80%', 'Charge Cap'], ['ACPI', 'EC Registers'], ['2 OS', 'Win + Arch']], glass: ['EC 0x3E', 'ACPI', 'Windows', 'Arch Linux'] },
+        'first-principles': { badge: 'Open Source', railTitle: '1st Principles', railSub: 'DSA & Systems Lab', stats: [['31', 'Backend Labs'], ['DSA', 'Templates'], ['CLI', 'Local-First']], glass: ['DSA Sheets', 'System Design', '31 Labs', 'Terminal CLI'] },
+        nbfc: { badge: 'Team Lead', railTitle: 'FinServe NBFC', railSub: 'Multi-Agent Loan', stats: [['4', 'LangGraph Agents'], ['OCR', 'Gemini Vision'], ['Live', 'Vercel CI/CD']], glass: ['LangGraph', 'Gemini Vision', 'FastAPI', 'Redis + Mongo'] }
+    };
+
+    el.innerHTML = `
+        <div class="deck-stage" id="deck-stage" role="region" aria-label="Featured projects showcase">
+            <div class="deck-track">
+                ${data.featuredProjects.map((p, i) => {
+                    const m = deckMeta[p.caseStudy] || { badge: p.category, railTitle: p.title, railSub: p.category, stats: [], glass: p.tags.slice(0, 4) };
+                    return `
+                    <article class="deck-card${i === 0 ? ' is-active' : ''}" data-idx="${i}">
+                        <div class="deck-main">
+                            <div class="deck-media">
+                                ${projectDeckBg(p)}
+                                <div class="deck-media-fade" aria-hidden="true"></div>
+                                <span class="deck-pid mono">P-0${i + 1} · ${m.badge.toUpperCase()}</span>
+                                <div class="deck-ext">
+                                    ${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="deck-icon-link mono">${l.name}</a>`).join('')}
+                                </div>
+                            </div>
+                            <div class="deck-body">
+                                <div class="deck-head">
+                                    <div>
+                                        <h3 class="deck-title">${p.title}</h3>
+                                        <p class="deck-sub mono">${p.subtitle || m.railSub}</p>
+                                    </div>
+                                    <div class="deck-chips mono">
+                                        ${m.glass.map(g => `<span class="deck-chip">${g}</span>`).join('')}
+                                    </div>
+                                </div>
+                                <p class="deck-desc">${p.description}</p>
+                                <div class="deck-foot">
+                                    <div class="deck-stats">
+                                        ${m.stats.map(([val, lbl]) => `<div class="deck-stat"><strong>${val}</strong><span class="mono">${lbl}</span></div>`).join('')}
+                                    </div>
+                                    <a class="deck-cta mono" href="work/${p.caseStudy}.html">Case Study →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>`;
+                }).join('')}
+            </div>
+            <div class="deck-controls">
+                <button type="button" class="deck-nav mono" id="deck-prev" aria-label="Previous project">← PREV</button>
+                <div class="deck-dots" id="deck-dots">
+                    ${data.featuredProjects.map((p, i) => `<button type="button" class="deck-dot${i === 0 ? ' is-on' : ''}" data-idx="${i}" aria-label="Show ${p.title}"></button>`).join('')}
                 </div>
-                <h3 class="feat-title">${p.title}</h3>
-                ${p.subtitle ? `<p class="feat-sub mono">${p.subtitle}</p>` : ''}
-            </header>
-            ${p.metrics ? `<div class="metric-row">${p.metrics.map(m =>
-                `<div class="metric"><span class="metric-v mono">${m.v}</span><span class="metric-k mono">${m.k}</span></div>`
-            ).join('')}</div>` : ''}
-            <p class="feat-desc">${p.description}</p>
-            <footer class="feat-foot">
-                <div class="tag-row">${p.tags.map(t => `<span class="tag mono">${t}</span>`).join('')}</div>
-                <div class="link-row">${p.caseStudy ?
-                    `<a class="text-link mono" href="case.html?p=${p.caseStudy}">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
-                    `<a class="text-link mono" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>`).join('')}</div>
-            </footer>
-        </article>
-    `).join('');
+                <button type="button" class="deck-nav mono" id="deck-next" aria-label="Next project">NEXT →</button>
+            </div>
+        </div>
+    `;
     const count = document.getElementById('more-count');
     if (count) count.textContent = data.additionalProjects.length + ' SYSTEMS';
-    setupReveals(el);
 }
 
 function renderMore() {
@@ -268,7 +310,7 @@ function renderMore() {
             <h4 class="more-title">${p.title}</h4>
             <span class="tag mono">${p.metric}</span>
             ${p.links.length ? `<div class="link-row">${p.caseStudy ?
-                `<a class="text-link mono" href="case.html?p=${p.caseStudy}">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
+                `<a class="text-link mono" href="work/${p.caseStudy}.html">CASE STUDY ↗</a>` : ''}${p.links.map(l =>
                 `<a class="text-link mono" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.name}</a>`).join('')}</div>` : ''}
         </li>
     `).join('');
@@ -309,13 +351,19 @@ function setupReveals(root = document) {
     }
     const obs = new IntersectionObserver(entries => {
         entries.forEach(e => {
-            if (e.isIntersecting) {
+            if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) {
                 e.target.classList.add('in');
                 obs.unobserve(e.target);
             }
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-    els.forEach(el => obs.observe(el));
+    }, { threshold: 0.01, rootMargin: '120px 0px 120px 0px' });
+    els.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.1) {
+            el.classList.add('in');
+        } else {
+            obs.observe(el);
+        }
+    });
 }
 
 function setupSpecCard() {
@@ -324,7 +372,7 @@ function setupSpecCard() {
         rows.forEach(r => r.classList.add('in'));
         return;
     }
-    rows.forEach((r, i) => setTimeout(() => r.classList.add('in'), 250 + i * 140));
+    rows.forEach((r, i) => setTimeout(() => r.classList.add('in'), 60 + i * 55));
 }
 
 function setupCounters() {
@@ -359,8 +407,17 @@ function setupNav() {
     const menuBtn = document.getElementById('menu-btn');
     const nav = document.getElementById('topbar-nav');
 
+    let lastY = window.scrollY;
     window.addEventListener('scroll', () => {
-        topbar.classList.toggle('scrolled', window.scrollY > 24);
+        const y = window.scrollY;
+        topbar.classList.toggle('scrolled', y > 24);
+        const menuOpen = nav.classList.contains('open');
+        if (!menuOpen && y > 120 && y > lastY + 4) {
+            topbar.classList.add('is-hidden');
+        } else if (y < lastY - 4 || y <= 80) {
+            topbar.classList.remove('is-hidden');
+        }
+        lastY = y;
     }, { passive: true });
 
     menuBtn.addEventListener('click', () => {
@@ -651,21 +708,7 @@ function setupMagnetic() {
     });
 }
 
-// Subtle 3D tilt on the hero photo
-function setupTilt() {
-    if (reducedMotion || !finePointer) return;
-    const wrap = document.querySelector('.hero-photo-wrap');
-    const img = document.querySelector('.hero-photo');
-    if (!wrap || !img) return;
-    wrap.addEventListener('pointermove', e => {
-        const r = wrap.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        img.style.transform = `perspective(700px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg)`;
-    });
-    wrap.addEventListener('pointerleave', () => { img.style.transform = ''; });
-}
-
+// Animate the portrait around the collar with independent gaze tracking.
 // Pointer-following spotlight glow across the page
 function setupSpotlight() {
     const sp = document.getElementById('spotlight');
@@ -689,6 +732,7 @@ function setupSectionTracker() {
     const update = () => {
         raf = null;
         const st = window.scrollY;
+        document.documentElement.classList.toggle('past-hero', st > window.innerHeight * 0.55);
         let next = 0;
         sections.forEach((s, i) => { if (s.offsetTop - 160 <= st) next = i; });
         if (next !== cur) { cur = next; label.textContent = '§' + String(next + 1).padStart(2, '0'); }
@@ -699,15 +743,111 @@ function setupSectionTracker() {
     update();
 }
 
-// Cursor-positioned glow inside featured cards
+// 3D Fanned Card Deck Carousel (like the reference video: glide, scale, z-index fan + auto-orbit)
+function setupCardStack() {
+    const stage = document.getElementById('deck-stage');
+    if (!stage) return;
+    const cards = Array.from(stage.querySelectorAll('.deck-card'));
+    const dots = Array.from(stage.querySelectorAll('.deck-dot'));
+    const n = cards.length;
+    if (!n) return;
+
+    let active = 0;
+    let timer = 0;
+
+    function layout() {
+        cards.forEach((card, i) => {
+            let offset = i - active;
+            if (offset > n / 2) offset -= n;
+            if (offset < -n / 2) offset += n;
+
+            card.classList.remove('pos-center', 'pos-left', 'pos-right', 'pos-back', 'is-active');
+            if (offset === 0) {
+                card.classList.add('pos-center', 'is-active');
+            } else if (offset === -1) {
+                card.classList.add('pos-left');
+            } else if (offset === 1) {
+                card.classList.add('pos-right');
+            } else {
+                card.classList.add('pos-back');
+            }
+        });
+        dots.forEach((d, i) => d.classList.toggle('is-on', i === active));
+    }
+
+    function go(nextIdx) {
+        active = ((nextIdx % n) + n) % n;
+        layout();
+    }
+
+    function startAuto() {
+        if (reducedMotion || timer) return;
+        timer = window.setInterval(() => go(active + 1), 3600);
+    }
+    function stopAuto() {
+        if (timer) {
+            clearInterval(timer);
+            timer = 0;
+        }
+    }
+
+    cards.forEach((card, i) => {
+        card.addEventListener('click', e => {
+            if (i !== active) {
+                e.preventDefault();
+                go(i);
+            }
+        });
+    });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+    stage.querySelector('#deck-prev')?.addEventListener('click', () => go(active - 1));
+    stage.querySelector('#deck-next')?.addEventListener('click', () => go(active + 1));
+
+    stage.addEventListener('pointerenter', stopAuto);
+    stage.addEventListener('pointerleave', startAuto);
+
+    // Scroll / wheel over the card deck advances or rewinds cards smoothly
+    let wheelLock = 0;
+    stage.addEventListener('wheel', e => {
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 18) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now - wheelLock < 420) return;
+        wheelLock = now;
+        go(delta > 0 ? active + 1 : active - 1);
+    }, { passive: false });
+
+    // Touch swipe support on mobile
+    let touchX = 0;
+    stage.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) go(dx < 0 ? active + 1 : active - 1);
+    }, { passive: true });
+
+    layout();
+    startAuto();
+}
+
+// Spring-physics 3D tilt on the active center deck card
 function setupCardGlow() {
     if (!finePointer || reducedMotion) return;
-    document.querySelectorAll('.feat-card').forEach(card => {
+    document.querySelectorAll('.deck-card').forEach(card => {
         card.addEventListener('pointermove', e => {
+            if (!card.classList.contains('is-active')) return;
             const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
-            card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+            const px = (e.clientX - r.left) / r.width;
+            const py = (e.clientY - r.top) / r.height;
+            const ty = ((px - 0.5) * 9).toFixed(2);
+            const tx = ((0.5 - py) * 7).toFixed(2);
+            card.style.setProperty('--tilt-x', `${tx}deg`);
+            card.style.setProperty('--tilt-y', `${ty}deg`);
         }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+            card.style.removeProperty('--tilt-x');
+            card.style.removeProperty('--tilt-y');
+        });
     });
 }
 
@@ -874,12 +1014,17 @@ function setupTerminal() {
             '&nbsp;&nbsp;· leads 5 AI interns · FastAPI + Google ADK document intelligence<br>' +
             '&nbsp;&nbsp;· consolidated 2 fragmented repos → 1 maintained production repo<br>' +
             '&nbsp;&nbsp;· ships production CV room-inventory pipeline + conversational AI'),
-        projects: () => out(
-            '<span class="term-hl">P-01</span> Elysia-AI ........... voice assistant · 110+ tools <span class="term-muted">[solo]</span> ' + link('CASE STUDY', 'case.html?p=elysia') + '<br>' +
-            '<span class="term-hl">P-02</span> FinServe NBFC ...... multi-agent loan origination <span class="term-muted">[live]</span> ' + link('CASE STUDY', 'case.html?p=nbfc') + ' ' + link('DEMO', 'https://nbfc-inc.vercel.app/') + '<br>' +
-            '<span class="term-hl">P-03</span> Nivana .............. mental health conversational AI<br>' +
-            '<span class="term-hl">P-04</span> LeetCode Wrapped .. dev data viz<br>' +
-            '<span class="term-hl">P-09</span> HP Battery Limiter . EC firmware · flagship ' + link('CASE STUDY', 'case.html?p=battery') + ' ' + link('GITHUB', 'https://github.com/SarangRao20/battery-charge-limiter')),
+        projects: () => {
+            const row = (project, index) => {
+                const id = String(index + 1).padStart(2, '0');
+                const caseStudy = project.caseStudy ? [link('CASE STUDY', `work/${project.caseStudy}.html`)] : [];
+                const links = caseStudy.concat(project.links.map(item => link(item.name, item.url)));
+                return `<span class="term-hl">P-${id}</span> ${esc(project.title)} · ${esc(project.category)} ${links.join(' ')}`;
+            };
+            const featured = data.featuredProjects.map(row);
+            const more = data.additionalProjects.map((project, index) => row(project, featured.length + index));
+            out(['FEATURED', ...featured, 'MORE WORK', ...more].join('<br>'));
+        },
         skills: () => out(
             '<span class="term-hl">LANGUAGES</span> Python · C++ · SQL · JS/TS<br>' +
             '<span class="term-hl">AI/ML</span> LangGraph · Gemini API · RAG · LLM orchestration · OpenCV · YOLO · OCR<br>' +
@@ -1142,15 +1287,22 @@ function setupTheme() {
             setTimeout(() => root.classList.remove('theme-anim'), 400);
         }
         root.setAttribute('data-theme', mode);
-        const isDark = mode === 'dark' || mode === 'amoled';
-        btn.textContent = isDark ? 'LIGHT' : 'DARK';
-        btn.setAttribute('aria-pressed', String(isDark));
-        if (meta) meta.setAttribute('content', isDark ? '#101116' : '#F2F1EB');
+        btn.textContent = mode === 'dark' ? 'LIGHT' : 'DARK';
+        btn.setAttribute('aria-pressed', String(mode === 'dark'));
+        if (meta) meta.setAttribute('content', mode === 'dark' ? '#101116' : '#F2F1EB');
     };
     apply(root.getAttribute('data-theme') || 'light', false);
+    function syncSavedTheme() {
+        try {
+            const saved = localStorage.getItem('sr-theme');
+            const mode = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            apply(mode, false);
+        } catch (e) { /* private mode */ }
+    }
+    window.addEventListener('pageshow', event => { if (event.persisted) syncSavedTheme(); });
+    window.addEventListener('storage', event => { if (event.key === 'sr-theme') syncSavedTheme(); });
     btn.addEventListener('click', () => {
-        const cur = root.getAttribute('data-theme');
-        const next = (cur === 'dark' || cur === 'amoled') ? 'light' : 'dark';
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('sr-theme', next); } catch (e) { /* private mode */ }
         apply(next, true);
     });
@@ -1255,7 +1407,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setupScrolling();
     setupCtaTip();
     setupMagnetic();
-    setupTilt();
+
+    setupCardStack();
     setupCardGlow();
     setupSpotlight();
     setupSectionTracker();

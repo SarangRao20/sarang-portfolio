@@ -98,6 +98,10 @@ Note: The Experience timeline is work-only. Education lives in the hero TRAINING
 - Reverse-engineered HP EC firmware to control battery charge limits; shared openly as a community safety fix (2023).
 **Repo:** https://github.com/SarangRao20/battery-charge-limiter
 
+### First Principles
+- Local-first workspace for DSA, system design, and interactive backend lessons, with a companion terminal CLI.
+**Repo:** https://github.com/SarangRao20/first-principles · **Deploy:** https://sarangrao20.github.io/first-principles/
+
 ---
 
 ## Achievements
@@ -142,10 +146,10 @@ Build a portfolio website that includes:
 3. Experience (timeline)
 4. Projects (featured + archive):
    - Featured (4) = clean cards: title, subtitle, description, stack tags, links. Flagship cards also get "CASE STUDY ↗".
-   - MORE WORK (collapsible) = 5 compact rows: id, category badge, title, metric tag, links.
-   - Featured: Elysia-AI (AI AGENTS, CASE STUDY), FinServe NBFC (AI AGENTS, CASE STUDY), Nivana (AI AGENTS), LeetCode Wrapped (DATA VIZ)
-   - Additional: OLA BDM (DATA VIZ), Hospital (FULL STACK), Temple Run (CV), Reading Hall (CV), HP Battery Limiter (TOOLS & SYSTEMS, CASE STUDY)
-   - Case studies live on case.html?p=<slug> (single data-driven template, content in case-data.js). Flagship set: elysia, nbfc, battery. Any project becomes a case study by adding a `caseStudy` slug to its data entry.
+   - MORE WORK (collapsible) = compact rows: id, category badge, title, metric tag, links.
+   - Featured, in order: Elysia-AI, HP Battery Charge Limiter, First Principles, FinServe NBFC.
+   - More Work: Nivana, LeetCode Wrapped, OLA BDM Analytics, Hospital Management System, Temple Run, Reading Hall Occupancy.
+   - Case studies live under work/ and use the same style and theme as the portfolio. Older case.html?p=<slug> links redirect to the detailed pages. Case studies: elysia, nbfc, battery, first-principles. Any project becomes a case study by adding a `caseStudy` slug to its data entry.
 5. Achievements (Ideathon wins, scholarships, DSA)
 6. Certifications (IITM Diploma, ML Specialization)
 7. Skills (grouped)

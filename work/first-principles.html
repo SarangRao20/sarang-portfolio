@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Principles — Sarang Rao</title>
+  <meta name="description" content="A local-first workspace for DSA practice, system design, and backend engineering. Built around remembering how things work.">
+  <meta name="theme-color" content="#F5F3EC">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="First Principles — Sarang Rao">
+  <meta property="og:description" content="A local-first workspace for DSA practice, system design, and backend engineering. Built around remembering how things work.">
+  <meta property="og:url" content="https://sarangrao.vercel.app/work/first-principles.html">
+  <link rel="canonical" href="https://sarangrao.vercel.app/work/first-principles.html">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <script src="../case-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../assets/vendor/motion-12.40.0.js" defer></script>
+  <script type="module" src="../article.mjs"></script>
+</head>
+<body class="case-page case-first-principles">
+  <a class="skip-link mono" href="#main">Skip to content →</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="article-progress" aria-hidden="true"></div>
+  <div class="article-masthead">
+    <header class="topbar case-topbar">
+        <a class="topbar-id" href="../">
+            <span class="topbar-mark" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 170" fill="none">
+                    <path d="M22 46 H76 Q98 46 98 62 Q98 78 76 82 L34 90 Q18 94 18 110 Q18 128 44 128 H104" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M128 46 V128 M128 46 H160 Q186 46 186 70 Q186 94 160 98 H128 M160 98 L192 128" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="mono">SARANG.RAO</span>
+        </a>
+        <div class="topbar-tools">
+            <a href="../#projects" class="nav-link nav-link-cta article-home-link">← Back to work</a>
+            <button class="theme-btn mono" id="theme-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">DARK</button>
+        </div>
+    </header>
+    <div class="article-hero wrap">
+      <div class="article-hero-copy" data-article-hero>
+        <a class="backlink" href="../#projects">← All work</a>
+        <p class="eyebrow">OPEN SOURCE / ENGINEERING EDUCATION</p>
+        <h1 id="article-title">First Principles</h1>
+        <p class="article-lead">A local-first workspace for DSA practice, system design, and backend engineering. Built around remembering how things work.</p>
+        <div class="article-actions"><a class="btn btn-primary" href="#walkthrough">Try the progress tracker <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="https://sarangrao20.github.io/first-principles/">Open workspace <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="https://github.com/SarangRao20/first-principles">Source code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="article-cover art-first"><img src="../assets/editorial/first-principles.webp" width="1300" height="813" alt="The First Principles DSA tracker in dark mode"><span class="art-caption">FIRST PRINCIPLES / DSA TRACKER</span></div>
+    </div>
+  </div>
+  <main id="main" class="article-grid wrap" tabindex="-1">
+    <aside class="article-aside">
+      <nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><a href="#why">Why I built it</a>
+        <a href="#practice">Two passes at a problem</a>
+        <a href="#lessons">Lessons that move</a>
+        <a href="#architecture">Simple enough to keep local</a>
+        <a href="#use">Start learning</a></nav>
+    </aside>
+    <article class="article-content" aria-labelledby="article-title">
+      <section class="article-section" id="why">
+        <h2 data-reveal>Why I built it</h2>
+<p>My interview prep was spread across problem sheets, Python notes, backend articles, and tabs I kept reopening. I wanted the problem, the approach I tried, and the next thing to learn in the same place.</p>
+<p>The tracker lets a brute-force solution count as progress. I can save why it worked, come back to improve it, and upgrade its status when I understand the better approach. Behind that small design choice is the way I actually learn most algorithms.</p>
+      </section>
+
+      <section class="article-section" id="practice">
+        <h2 data-reveal>Two passes at a problem</h2>
+<p>Try tracking a sample problem below. First Principles counts the problem once toward the day’s progress, even if you later upgrade it from brute force to optimal.</p>
+<div id="walkthrough" class="practice-lab" data-practice>
+  <h3>Cheapest Flights Within K Stops</h3>
+  <p>Start with a working approach, then revisit how the number of stops changes the search.</p>
+  <div class="lab-controls" hidden>
+    <button type="button" data-practice-action="brute" aria-pressed="false">Mark brute force</button>
+    <button type="button" data-practice-action="optimal" aria-pressed="false">Mark optimal</button>
+    <button type="button" data-practice-action="reset">Reset sample</button>
+  </div>
+  <p class="lab-status" data-practice-status aria-live="polite">Unsolved · 0 daily credits</p>
+</div>
+      </section>
+
+      <section class="article-section" id="lessons">
+        <h2 data-reveal>Lessons that move</h2>
+<p>The backend chapters use interactive diagrams and an English/Hinglish switch. A lesson can follow a request across a client, a cache, and a database. The system design scale lab compares what adding a cache, replicas, or shards does under increasing traffic. There’s also an incident lab about diagnosing why a service is down.</p>
+<figure class="article-figure" data-reveal><img src="../assets/editorial/first-principles-http.webp" loading="lazy" width="1200" height="750" alt="Backend lesson showing an interactive HTTP request flow"><figcaption>The HTTP chapter in First Principles.</figcaption></figure>
+      </section>
+
+      <section class="article-section" id="architecture">
+        <h2 data-reveal>Simple enough to keep local</h2>
+<p>The site is static. Browser progress lives in local storage and the <code>fp</code> CLI uses a local file. If I want to share progress between them, they can both sync through a private GitHub Gist. There’s no hosted account system to run.</p>
+<p>The CLI can pick a problem, show notes, track brute or optimal attempts, and read the backend summaries. A read-only mode supports browsing material without editing progress.</p>
+      </section>
+
+      <section class="article-section" id="use">
+        <h2 data-reveal>Start learning</h2>
+<p>Open the site, pick a DSA sheet or a backend chapter, and save an approach as you go. The project README covers local use, the terminal CLI, and optional Gist sync.</p>
+<p><a href="https://sarangrao20.github.io/first-principles/">Open First Principles ↗</a> · <a href="https://github.com/SarangRao20/first-principles#terminal-cli-fp">Read the CLI guide ↗</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="article-footer">
+    <div class="wrap">
+      <a href="../#projects">← All work</a>
+      <a href="nbfc.html"><span class="eyebrow">NEXT PROJECT</span><strong>FinServe NBFC <span aria-hidden="true">↗</span></strong></a>
+    </div>
+  </footer>
+</body>
+</html>

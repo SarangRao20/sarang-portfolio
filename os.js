@@ -84,9 +84,9 @@
 
     // ===== ONE-TIME WELCOME SPLASH STATS (marketing on mount) =====
     const SPLASH_STATS = [
-        ['ROLE', 'AI TEAM LEAD — TENANCYPASSPORT'],
-        ['SHIPPED', (((typeof data !== 'undefined' && data.featuredProjects) || []).length || 0) + ' FEATURED SYSTEMS'],
-        ['COMPETED', '6+ HACKATHONS · TOP 1K AMAZON ML'],
+        ['ROLE', 'AI TEAM LEAD — TENANCYPASS'],
+        ['SHIPPED', (((typeof data !== 'undefined' && data.featuredProjects) || []).length || 0) + ' SYSTEMS ROI-READY'],
+        ['GROWS', '5 AI INTERNS IN PRODUCTION'],
         ['STACK', 'RAG · MULTI-AGENT · VOICE AI · CV']
     ];
 
@@ -126,9 +126,7 @@
         ((typeof data !== 'undefined' && data.skills) || []).forEach(s => L.push('· ' + s.group + ': ' + s.items.join(', ')));
         L.push('');
         L.push('ACHIEVEMENTS');
-        L.push('· 2 ideathons won (Innowave 2025, FY Healthcare) · Reliance Foundation Scholar — top 1%');
-        L.push('· Amazon ML Challenge 2026 — rank 1,275 / 6,868 teams (score 0.972865)');
-        L.push('· 6+ hackathons competed and shipped');
+        L.push('· 2 ideathons won · Reliance Foundation Scholar — top 1%');
         L.push('');
         L.push('— generated from the SARANG OS resume panel —');
         return L.join('\n');
@@ -216,12 +214,9 @@
             body() {
                 const wrap = document.createElement('div');
                 wrap.className = 'os-app';
-                const list = (D.featuredProjects || []).filter(p => p.caseStudy);
-                (D.additionalProjects || []).filter(p => p.caseStudy).forEach(p => list.push(p));
-                const items = list.filter(p => p && p.title).map(p => {
-                    const links = p.caseStudy
-                        ? `<a class="text-link mono os-link" href="case.html?p=${p.caseStudy}">CASE STUDY ↗</a>`
-                        : '';
+                const list = [...(D.featuredProjects || []), ...(D.additionalProjects || [])].filter(p => p.caseStudy);
+                const items = list.map(p => {
+                    const links = `<a class="text-link mono os-link" href="work/${p.caseStudy}.html">CASE STUDY ↗</a>`;
                     const extra = (p.links || []).map(l => link(l.name, l.url, true)).join(' ');
                     const tags = (p.tags || []).map(t => `<span class="tag mono">${t}</span>`).join('');
                     return `
@@ -283,7 +278,7 @@
                 const files = [
                     ['[DOC]', 'about.sys', 'SYSTEM PROFILE', '4.2 KB', 'about'],
                     ['[DOC]', 'featured-systems.doc', 'PROJECTS — SELECTED SYSTEMS', '12.6 KB', 'projects'],
-                    ['[LOG]', 'run-log-2026.lst', 'EXPERIENCE — RUN LOG', '8.9 KB', 'experience'],
+                    ['[LOG]', 'run-log-2025.lst', 'EXPERIENCE — RUN LOG', '8.9 KB', 'experience'],
                     ['[CASE]', 'case-studies.db', 'DEEP DIVES', '6.4 KB', 'cases'],
                     ['[BIN]', 'sticky-notes.bin', 'NOTEPAD DATA', '0.2 KB', 'notepad'],
                     ['[TXT]', 'sarang-resume.txt', 'RESUME — CONTROL PANEL', '16.0 KB', 'resume'],
@@ -456,7 +451,6 @@
                             `<button class="os-set-swatch is-${a}${a === accent ? ' is-on' : ''}" data-a="${a}" aria-label="accent ${a}"
                                 style="background:${({ blue: '#1F31D6', green: '#0D9A58', coral: '#E05233', purple: '#7C3AED', lime: '#2F9E3F' })[a]}"></button>`).join('')}</div></div>
                     <div class="os-set-row"><span class="os-set-label">WALLPAPER</span>${seg(['GRID', 'PULSE', 'CODE'], wall.toUpperCase(), 'wall')}</div>
-                    <div class="os-set-row"><span class="os-set-label">MATRIX RAIN</span>${seg(['ON', 'OFF'], SET.get('rain', '1') === '1' ? 'ON' : 'OFF', 'rain')}</div>
                     <div class="os-set-row"><span class="os-set-label">STARTUP SOUND</span>${seg(['ON', 'OFF'], SND.isOn() ? 'ON' : 'OFF', 'sound')}</div>
                     <div class="os-set-row"><span class="os-set-label">CRT SCANLINES</span>${seg(['ON', 'OFF'], SET.get('crt', '0') === '1' ? 'ON' : 'OFF', 'crt')}</div>
                     <div class="os-set-row"><span class="os-set-label">DIM ROOM</span>${seg(['ON', 'OFF'], SET.get('dim', '0') === '1' ? 'ON' : 'OFF', 'dim')}</div>
@@ -472,7 +466,6 @@
                             b.classList.add('is-on');
                             if (key === 'theme') applyTheme(v.toLowerCase());
                             else if (key === 'wallpaper') applyWall(v.toLowerCase());
-                            else if (key === 'matrixrain') { SET.set('rain', v === 'ON' ? '1' : '0'); applyFX(); }
                             else if (key === 'startupsound') SND.setOn(v === 'ON');
                             else if (key === 'crtscanlines') { SET.set('crt', v === 'ON' ? '1' : '0'); applyFX(); }
                             else if (key === 'dimroom') { SET.set('dim', v === 'ON' ? '1' : '0'); applyFX(); }
@@ -494,32 +487,25 @@
 
         resume: {
             title: 'RESUME — CONTROL PANEL',
-            width: 980, height: 700,
+            width: 960, height: 680,
             body() {
                 const wrap = document.createElement('div');
                 wrap.className = 'os-app os-resume';
-                const VARIANTS = [
-                    { id: 'pdf',     label: 'AI / ML',       file: 'assets/sarang-rao-resume-os.pdf',      dl: 'Sarang-Rao-Resume.pdf',     title: 'SARANG_RAO_RESUME.PDF' },
-                    { id: 'sde',     label: 'SDE',            file: 'assets/sarang-rao-resume-sde.pdf',     dl: 'Sarang-Rao-SDE.pdf',        title: 'SARANG_RAO_SDE.PDF' },
-                    { id: 'backend', label: 'BACKEND',        file: 'assets/sarang-rao-resume-backend.pdf', dl: 'Sarang-Rao-Backend.pdf',    title: 'SARANG_RAO_BACKEND.PDF' },
-                    { id: 'da',      label: 'DATA ANALYTICS', file: 'assets/sarang-rao-resume-da.pdf',      dl: 'Sarang-Rao-DA.pdf',         title: 'SARANG_RAO_DA.PDF' }
-                ];
                 wrap.innerHTML = `
                     <div class="os-tabs mono">
-                        ${VARIANTS.map((v, i) => `<button type="button" class="os-tab${i === 0 ? ' is-on' : ''}" data-p="${v.id}">${v.label}</button>`).join('')}
+                        <button type="button" class="os-tab is-on" data-p="pdf">VIEW PDF</button>
                         <button type="button" class="os-tab" data-p="sum">QUICK SUMMARY</button>
                     </div>
                     <div class="os-resume-panels">
-                        ${VARIANTS.map((v, i) => `
-                        <div class="os-panel os-resume-pdf" data-p="${v.id}"${i > 0 ? ' hidden' : ''}>
+                        <div class="os-panel os-resume-pdf" data-p="pdf">
                             <div class="os-resume-toolbar mono">
-                                <span class="os-resume-file">${v.title}</span>
-                                <a class="btn btn-ghost os-resume-dl" href="${v.file}" download="${v.dl}">DOWNLOAD<span class="mono btn-suffix">.PDF</span></a>
-                                <a class="btn btn-ghost os-resume-mail" href="mailto:raosarang2006@gmail.com?subject=Role%20for%20you%20%E2%80%94%20Sarang%20Rao">EMAIL A ROLE</a>
+                                <span class="os-resume-file">SARANG_RAO_RESUME_OS.PDF</span>
+                                <a class="btn btn-ghost os-resume-dl" href="assets/sarang-rao-resume-os.pdf" download="Sarang-Rao-Resume-OS.pdf">DOWNLOAD<span class="mono btn-suffix">.PDF</span></a>
+                                <a class="btn btn-ghost os-resume-mail" href="mailto:raosarang2006@gmail.com?subject=Role%20for%20you%20—%20Sarang%20Rao">EMAIL A ROLE</a>
                             </div>
-                            <iframe class="os-resume-frame" src="${v.file}" title="Sarang Rao — ${v.label} resume"></iframe>
-                            <div class="os-resume-fallback mono">no pdf viewer? <a href="${v.file}" download="${v.dl}">download instead</a></div>
-                        </div>`).join('')}
+                            <iframe class="os-resume-frame" src="assets/sarang-rao-resume-os.pdf" title="Sarang Rao — OS-styled resume"></iframe>
+                            <div class="os-resume-fallback mono">no pdf viewer? <a href="assets/sarang-rao-resume-os.pdf" download="Sarang-Rao-Resume-OS.pdf">download instead</a></div>
+                        </div>
                         <div class="os-panel" data-p="sum" hidden>
                             <div class="os-resume-kv mono">
                                 <div class="kv"><span>NAME</span><b>Sarang Rao</b></div>
@@ -554,7 +540,7 @@
                     setTimeout(() => URL.revokeObjectURL(a.href), 3000);
                     const b = wrap.querySelector('.os-export-txt');
                     b.textContent = 'EXPORTED ✓';
-                    setTimeout(() => { b.innerHTML = 'Export as .TXT<span class="mono btn-suffix">.TXT</span>'; }, 1800);
+                    setTimeout(() => { b.textContent = 'Export as .TXT.TXT'; }, 1800);
                 });
                 buildTextResume.wrapRef = wrap;
                 return wrap;
@@ -701,7 +687,6 @@ const ALL_APPS = DESKTOP.concat(['guide', 'paint', 'calculator']);
                     <span class="os-title-txt">${esc(app.title)}</span>
                     <span class="os-title-tools">
                         <button class="os-min mono" type="button" aria-label="Minimize">–</button>
-                        <button class="os-max mono" type="button" aria-label="Maximize">□</button>
                         <button class="os-close mono" type="button" aria-label="Close">×</button>
                     </span>
                 </header>
@@ -892,9 +877,6 @@ const ALL_APPS = DESKTOP.concat(['guide', 'paint', 'calculator']);
         } else if (e.target.closest('.os-min')) {
             const w = e.target.closest('.os-window');
             WM.minimize(w.dataset.app);
-        } else if (e.target.closest('.os-max')) {
-            const w = e.target.closest('.os-window');
-            WM.maximize(w.dataset.app);
         } else if (e.target.closest('.os-window')) {
             WM.focus(e.target.closest('.os-window').dataset.app);
         } else if (e.target.closest('[data-open]')) {
@@ -1068,12 +1050,7 @@ const ALL_APPS = DESKTOP.concat(['guide', 'paint', 'calculator']);
         document.getElementById('os-crt').hidden = SET.get('crt', '0') !== '1';
         document.getElementById('os-dim').hidden = SET.get('dim', '0') !== '1';
         const rain = document.getElementById('os-rain');
-        if (!rain) return;
-        if (SET.get('rain', '1') !== '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            if (RAIN.stop) RAIN.stop();
-        } else {
-            RAIN.start();
-        }
+        if (rain) rain.hidden = true;
     }
     /* Live re-apply bridge for the CLASSIC terminal (theme/accent/wall/fx set outside the OS) */
     window.OSFX = function OSEFX() {
@@ -1085,7 +1062,9 @@ const ALL_APPS = DESKTOP.concat(['guide', 'paint', 'calculator']);
         const wc = document.getElementById('os-wclock');
         if (wc) wc.hidden = SET.get('clock', '1') !== '1';
     };
-    const RAIN = (() => {
+    const RAIN = { start() {}, stop() {} };
+    /* Unused legacy rain stub kept only to avoid breaking any external callers */
+    if (false) (() => {
         const cv = document.getElementById('os-rain');
         const ctx = cv ? cv.getContext('2d') : null;
         const FS = 14;
@@ -1475,7 +1454,7 @@ const ALL_APPS = DESKTOP.concat(['guide', 'paint', 'calculator']);
             skills: () => {
                 (D.skills || []).forEach(s => out(`<span class="os-term-hl">${esc(s.group)}</span> ${esc(s.items.slice(0, 4).join(' · '))}`));
             },
-            achievements: () => out('2 ideathons won (Innowave 2025 — PICT ACM, FY Healthcare) · Reliance Foundation Scholar — top 1%<br><span class="os-muted">Amazon ML Challenge 2026 — rank 1,275 / 6,868 teams (0.972865) · 6+ hackathons shipped</span>'),
+            achievements: () => out('2 ideathons won (Innowave 2025 — PICT ACM, FY Healthcare) · Reliance Foundation Scholar — top 1%'),
             contact: () => out(`email ${link('raosarang2006@gmail.com', 'mailto:raosarang2006@gmail.com')} · github ${link('@SarangRao20', 'https://github.com/SarangRao20', true)}`),
             resume: () => out(`→ ${link('sarang-rao-resume-os.pdf', 'assets/sarang-rao-resume-os.pdf')} · <span class="os-term-hl">cat resume.txt</span> for plain text`),
             open: (a) => {

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elysia-AI — Sarang Rao</title>
+  <meta name="description" content="A voice assistant that can hold a live conversation, see what you share, and work with your desktop.">
+  <meta name="theme-color" content="#F5F3EC">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Elysia-AI — Sarang Rao">
+  <meta property="og:description" content="A voice assistant that can hold a live conversation, see what you share, and work with your desktop.">
+  <meta property="og:url" content="https://sarangrao.vercel.app/work/elysia.html">
+  <link rel="canonical" href="https://sarangrao.vercel.app/work/elysia.html">
+  <link rel="icon" href="../favicon/favicon.svg" type="image/svg+xml">
+  <script src="../case-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../article.css">
+  <script src="../assets/vendor/motion-12.40.0.js" defer></script>
+  <script type="module" src="../article.mjs"></script>
+</head>
+<body class="case-page case-elysia">
+  <a class="skip-link mono" href="#main">Skip to content →</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="article-progress" aria-hidden="true"></div>
+  <div class="article-masthead">
+    <header class="topbar case-topbar">
+        <a class="topbar-id" href="../">
+            <span class="topbar-mark" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 170" fill="none">
+                    <path d="M22 46 H76 Q98 46 98 62 Q98 78 76 82 L34 90 Q18 94 18 110 Q18 128 44 128 H104" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M128 46 V128 M128 46 H160 Q186 46 186 70 Q186 94 160 98 H128 M160 98 L192 128" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="mono">SARANG.RAO</span>
+        </a>
+        <div class="topbar-tools">
+            <a href="../#projects" class="nav-link nav-link-cta article-home-link">← Back to work</a>
+            <button class="theme-btn mono" id="theme-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false">DARK</button>
+        </div>
+    </header>
+    <div class="article-hero wrap">
+      <div class="article-hero-copy" data-article-hero>
+        <a class="backlink" href="../#projects">← All work</a>
+        <p class="eyebrow">SOLO PROJECT / REAL-TIME VOICE</p>
+        <h1 id="article-title">Elysia-AI</h1>
+        <p class="article-lead">A voice assistant that can hold a live conversation, see what you share, and work with your desktop.</p>
+        <div class="article-actions"><a class="btn btn-primary" href="#walkthrough">Follow a voice turn <span aria-hidden="true">↓</span></a><a class="btn btn-ghost" href="https://github.com/SarangRao20/Elysia-AI">Source code <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="article-cover art-elysia"><div class="orb-grid" aria-hidden="true"></div><img src="../assets/editorial/elysia-orb.webp" width="500" height="500" alt="Elysia’s orb visualizer"><span class="art-caption">ELYSIA / ORB MODE</span></div>
+    </div>
+  </div>
+  <main id="main" class="article-grid wrap" tabindex="-1">
+    <aside class="article-aside">
+      <nav aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><a href="#why">Why I built it</a>
+        <a href="#architecture">The three processes</a>
+        <a href="#problems">Where it got difficult</a>
+        <a href="#use">Try it locally</a>
+        <a href="#lessons">What I took from it</a></nav>
+    </aside>
+    <article class="article-content" aria-labelledby="article-title">
+      <section class="article-section" id="why">
+        <h2 data-reveal>Why I built it</h2>
+<p>I wanted a desktop assistant I could talk to while doing something else. A typical voice demo goes quiet while it waits for a full recording, a response, or an action. I wanted to keep the session open, let the interface show what was happening, and let the assistant use local tools when I asked it to.</p>
+<p>I built Elysia as a solo project. The useful scenarios drove the design. I could ask about what was on my screen, use the browser agent in a separate window, or set a reminder and get back to my work. There’s also a text input for situations where speaking is inconvenient or the microphone fails.</p>
+      </section>
+
+      <section class="article-section" id="architecture">
+        <h2 data-reveal>The three processes</h2>
+<p>The <strong>React interface</strong> handles microphone capture, screen sharing, playback, the transcript, and the on-screen visualizer. Web Audio encodes the microphone stream. The renderer has separate states for listening, thinking, and speaking so a live session still gives the user feedback while work is in progress.</p>
+<p>The <strong>Node orchestrator</strong> sits between the browser and Gemini Live. It owns the WebSocket bridge, integrates native functions like reminders, and forwards tool calls that need operating-system access. Memory and reminders live locally. After a turn, an extraction step can add, revise, or remove structured memory entries.</p>
+<p>The <strong>Python desktop agent</strong> exposes tools over a local FastAPI endpoint. A registry maps tool names to implementations. Windows, macOS, GNOME/X11, and Wayland each get a platform backend for operations such as window management and screenshots. Playwright can manage a separate browser or attach to a developer-configured Chromium session.</p>
+<div class="architecture-strip"><span>React interface</span><span>Node / Gemini Live</span><span>Python desktop agent</span></div><div id="walkthrough" class="flow-lab" data-flow><h3>Follow a conversation</h3><p>Choose a route and step through what happens. This walkthrough uses a scripted trace.</p><div class="flow-ui" hidden></div><div class="flow-source-list">
+      <section data-scenario>
+        <h4>Voice turn</h4>
+        <ol class="flow-source">
+        <li><h4>Wake</h4><p>The browser hears the wake word and opens the conversation. The user can also start the session from the interface.</p></li>
+        <li><h4>Capture</h4><p>Web Audio converts the microphone input to 16-bit PCM at 16 kHz. The frontend streams chunks over WebSocket.</p></li>
+        <li><h4>Bridge</h4><p>The Node server carries the live session. It forwards input to Gemini Live and passes response events back to the browser.</p></li>
+        <li><h4>Play</h4><p>The browser decodes and plays the returned audio. Transcription and the visualizer reflect the state of the same turn.</p></li>
+        <li><h4>Remember</h4><p>After the turn, the app extracts candidate memory changes and stores structured facts for later sessions.</p></li>
+        </ol>
+      </section>
+      <section data-scenario>
+        <h4>Desktop action</h4>
+        <ol class="flow-source">
+        <li><h4>Ask</h4><p>In this sample turn, the user asks which application windows are open.</p></li>
+        <li><h4>Select tool</h4><p>The model returns a tool call. The orchestrator translates it into the desktop agent’s request format.</p></li>
+        <li><h4>Dispatch</h4><p>The orchestrator calls the Python FastAPI service. Its registry resolves the tool and invokes the appropriate OS backend.</p></li>
+        <li><h4>Return</h4><p>Tool output comes back to the model as structured context, which it can then summarize aloud.</p></li>
+        </ol>
+      </section>
+      <section data-scenario>
+        <h4>Text fallback</h4>
+        <ol class="flow-source">
+        <li><h4>Switch input</h4><p>If the microphone is unavailable, the user can open the text input.</p></li>
+        <li><h4>Send</h4><p>The interface submits a written message and renders the transcript for that conversation.</p></li>
+        <li><h4>Continue</h4><p>The desktop tools and assistant interface are still useful while the voice input is unavailable.</p></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+      </section>
+
+      <section class="article-section" id="problems">
+        <h2 data-reveal>Where it got difficult</h2>
+<h3>Keeping the browser tool predictable</h3>
+<p>The browser could run in a managed Playwright instance or attach to an existing browser over CDP. They had different startup behavior. The CDP path needed a dedicated profile and a readiness check so the agent could wait for the browser endpoint. Duplicate browser function declarations also had to be cleaned up so the model saw the same tool names that the server could execute.</p>
+<h3>Making tool calls visible</h3>
+<p>Once a model can ask for a local action, the interface needs to show the user what it wants to do. I added an explicit confirmation flow for sensitive operations, confined file actions to configured paths, and used the OS trash flow for ordinary deletion. The browser portfolio walkthrough only illustrates these boundaries.</p>
+<h3>Making the voice UI usable</h3>
+<p>Wake-word detection and microphone capture can fail independently. The settings, transcript, memory panel, and text input give the user something they can still inspect and use. The character and orb views also share state so the visual treatment stays tied to the actual session.</p>
+<figure class="article-figure" data-reveal>
+  <video class="demo-video" controls playsinline preload="none" width="600" height="450" poster="../assets/editorial/elysia-orb.webp" aria-label="Silent demo of Elysia’s animated orb">
+    <source src="../assets/editorial/elysia-orb.webm" type="video/webm">
+  </video>
+  <figcaption>Elysia’s orb animation from the desktop project.</figcaption>
+</figure>
+      </section>
+
+      <section class="article-section" id="use">
+        <h2 data-reveal>Try it locally</h2>
+<p>You’ll need Node.js 18+, Python 3.11+, and a Gemini API key. Clone the repository, install both sets of dependencies, and configure the key locally from the environment template. Start the Node/Vite process and the Python agent in separate terminals.</p>
+<pre><code>npm install
+pip install -r agent/requirements.txt
+python -m playwright install chromium
+cp .env.local .env</code></pre>
+<pre><code># Terminal 1
+npm run dev
+
+# Terminal 2
+python scripts/run_agent.py</code></pre>
+<p>In the interface, start with a text turn or a short microphone test. Try a simple request such as asking which windows are open. Use the transcript to follow what happened, and the memory panel to inspect the facts the assistant has kept.</p>
+<p><a href="https://github.com/SarangRao20/Elysia-AI#running-the-project">Read the upstream setup instructions ↗</a></p>
+      </section>
+
+      <section class="article-section" id="lessons">
+        <h2 data-reveal>What I took from it</h2>
+<p>A voice assistant has several clocks running at once. Audio capture, playback, model events, and desktop actions all need room to move. Separating their responsibilities helped me track the slow part of a turn and make the UI show progress it could actually know about.</p>
+<p>The same tool name can hide four OS implementations. I’d keep the common contract small, test behavior by capability, and spend more time on the failure path for each platform before adding another tool.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="article-footer">
+    <div class="wrap">
+      <a href="../#projects">← All work</a>
+      <a href="battery.html"><span class="eyebrow">NEXT PROJECT</span><strong>Battery Charge Limiter <span aria-hidden="true">↗</span></strong></a>
+    </div>
+  </footer>
+</body>
+</html>

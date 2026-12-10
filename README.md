@@ -128,6 +128,10 @@ sarang-portfolio-corporate/
 - **Responsive**: Adapts to different screen sizes
 - **Component-Based**: Each component has appropriate spacing
 
+## Project case studies
+
+The four interactive write-ups live in `work/`. Project cards and the Sarang OS Cases app link directly to them. Existing `case.html?p=…` links still work. The case pages share the portfolio’s stylesheet and saved light or dark theme.
+
 ## 🔧 How to Add New Content
 
 ### Adding New Projects
