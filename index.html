@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sarang Rao — AI &amp; Software Engineer</title>
   <meta name="description" content="Sarang Rao builds AI systems, desktop tools and interactive engineering resources. Explore the work and the decisions behind it.">
-  <meta name="theme-color" content="#0b0b16">
+  <meta name="theme-color" content="#131319">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Sarang Rao — AI &amp; Software Engineer">
   <meta property="og:description" content="Selected work in AI engineering, desktop tools, and learning from first principles.">
@@ -15,8 +15,11 @@
   <link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/editorial/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="after-hours.css">
   <script src="assets/vendor/motion-12.40.0.js" defer></script>
   <script src="site.js" defer></script>
+  <script type="module" src="workbench.mjs"></script>
   <script>
     if (new URLSearchParams(location.search).get('os') === '1') {
       location.replace('sarang-os.html' + location.search + location.hash);
@@ -37,122 +40,110 @@
       <a class="header-action" href="#resumes">Résumés <span aria-hidden="true">↗</span></a>
     </header>
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-inner wrap">
-          <div class="hero-copy">
-            <p class="eyebrow hero-role" data-hero-enter><span></span> ENGINEERING STUDENT · PUNE, INDIA</p>
-            <h1 id="hero-title" aria-label="Sarang Rao"><span class="hero-line" aria-hidden="true"><span data-headline>SARANG</span></span><span class="hero-line" aria-hidden="true"><span data-headline>RAO<span class="hero-period">.</span></span></span></h1>
-            <p class="hero-description" data-hero-enter>I build AI that talks back, reads what you give it, and does things on a real machine.</p>
-            <div class="hero-actions" data-hero-enter>
-              <a class="pill pill-lime" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+      <section class="workbench" data-workbench aria-labelledby="workbench-title">
+        <div class="bench-inner wrap">
+          <div class="bench-copy">
+            <div data-bench-intro>
+              <p class="eyebrow bench-kicker">AFTER HOURS <span aria-hidden="true">/</span> PUNE, INDIA</p>
+              <h1 id="workbench-title">Sarang<br> Rao<span>.</span></h1>
+              <p class="bench-description">I’m an engineering student building voice assistants, AI agents, and the tools I want on my own desk.</p>
+              <a class="pill pill-lime" data-room-launch="elysia" href="work/elysia.html#walkthrough">Try Elysia-AI <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="bench-panel" data-bench-panel hidden>
+              <button class="bench-back" type="button" data-room-close>← Back to workbench</button>
+              <h2 data-preview-title tabindex="-1"></h2>
+              <p class="sr-only" data-preview-status aria-live="polite"></p>
+              <div class="bench-demo" data-preview-demo></div>
+              <a class="bench-read" data-preview-link href="work/elysia.html">Read the build <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="bench-stage">
+            <div class="room-visual" data-room-visual>
+              <img class="room-poster" src="assets/room/after-hours.webp" width="1516" height="1038" alt="A student workbench lit by a desk lamp beside a window at night" fetchpriority="high">
+              <div class="room-canvas" aria-hidden="true"></div>
+              <div class="room-hotspots" aria-label="Explore the workbench">
+                <a class="room-spot" data-room-project="elysia" data-room-launch="elysia" href="work/elysia.html#walkthrough">Elysia-AI <span aria-hidden="true">↗</span></a>
+                <a class="room-spot" data-room-project="nbfc" data-room-launch="nbfc" href="work/nbfc.html#walkthrough">FinServe NBFC <span aria-hidden="true">↗</span></a>
+                <a class="room-spot" data-room-project="battery" data-room-launch="battery" href="work/battery.html#walkthrough">Battery Limiter <span aria-hidden="true">↗</span></a>
+                <a class="room-spot" data-room-project="first" data-room-launch="first" href="work/first-principles.html#walkthrough">First Principles <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="bench-meta">
+              <p data-room-instructions>Pick a project on the desk.</p>
               <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="true" hidden><span class="motion-indicator" aria-hidden="true"></span><span data-motion-label>Motion on</span></button>
             </div>
           </div>
-          <div class="hero-visual" data-scene>
-            <div class="scene-grid" aria-hidden="true"></div>
-            <div class="scene-fallback" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="scene-canvas" aria-hidden="true"></div>
-            <div class="scene-brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <p class="scene-hint eyebrow" hidden data-scene-hint>MOVE TO EXPLORE</p>
-          </div>
-          <div class="hero-footer" data-hero-enter>
-            <a class="hero-identity" href="#overview"><img src="assets/editorial/sarang.webp" width="42" height="42" alt=""><span>About me <span aria-hidden="true">↗</span></span></a>
-            <a class="hero-scroll" href="#projects"><span aria-hidden="true">↓</span> SCROLL TO EXPLORE</a>
-            <div><a href="https://github.com/SarangRao20">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/sarang-rao-262bbb324">LinkedIn <span aria-hidden="true">↗</span></a></div>
-          </div>
         </div>
       </section>
-      <div class="stack-band" aria-label="Systems I work on">
-        <div class="stack-track">
-          <p><span>VOICE AI</span><i aria-hidden="true">✦</i><span>MULTI-AGENT SYSTEMS</span><i aria-hidden="true">✦</i><span>COMPUTER VISION</span><i aria-hidden="true">✦</i><span>BACKEND ENGINEERING</span><i aria-hidden="true">✦</i></p>
-          <p aria-hidden="true"><span>VOICE AI</span><i>✦</i><span>MULTI-AGENT SYSTEMS</span><i>✦</i><span>COMPUTER VISION</span><i>✦</i><span>BACKEND ENGINEERING</span><i>✦</i></p>
-        </div>
-      </div>
       <section class="work-section" id="projects" aria-labelledby="work-title">
         <div class="wrap">
           <div class="section-heading" data-reveal>
             <h2 id="work-title">Selected<br> work<span>.</span></h2>
             <p>Four projects, with a closer look at the systems inside.</p>
           </div>
-          <div class="project-reel" data-reel>
-            <div class="reel-stage">
-              <nav class="reel-nav" hidden aria-label="Selected projects">
-                <a href="#project-elysia">Elysia-AI</a>
-                <a href="#project-nbfc">FinServe NBFC</a>
-                <a href="#project-battery">Battery Limiter</a>
-                <a href="#project-first">First Principles</a>
-              </nav>
-              <div class="project-grid">
-                <article class="project project-elysia" id="project-elysia">
-                  <a class="project-link" href="work/elysia.html">
-                    <div class="project-visual art-elysia">
-                      <div class="orb-grid" aria-hidden="true"></div>
-                      <video class="project-preview" data-preview muted playsinline loop preload="none" aria-hidden="true">
-                        <source src="assets/editorial/elysia-orb.webm" type="video/webm">
-                      </video>
-                      <img loading="lazy" width="500" height="500" src="assets/editorial/elysia-orb.webp" alt="">
-                      <span class="art-caption">ELYSIA / ORB VISUALIZER</span>
-                      <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                    </div>
-                    <div class="project-copy">
-                      <p class="eyebrow">REAL-TIME VOICE · SOLO PROJECT</p>
-                      <h3>Elysia-AI</h3>
-                      <p>A desktop assistant that can hold a live conversation and use the machine it runs on.</p>
-                      <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
-                    </div>
-                  </a>
-                </article>
-                <article class="project project-nbfc" id="project-nbfc">
-                  <a class="project-link" href="work/nbfc.html">
-                    <div class="project-visual art-nbfc" aria-hidden="true">
-                      <div class="graph-sample">
-                        <span class="graph-node graph-intake">Application</span>
-                        <span class="graph-line"></span>
-                        <span class="graph-split"><span class="graph-node">KYC</span><span class="graph-node">Fraud checks</span></span>
-                        <span class="graph-line"></span>
-                        <span class="graph-node graph-decision">Underwriting <b>↳</b></span>
-                      </div>
-                      <span class="art-caption">FINSERVE / APPLICATION FLOW</span>
-                    </div>
-                    <div class="project-copy">
-                      <p class="eyebrow">MULTI-AGENT SYSTEM · TEAM PROJECT</p>
-                      <h3>FinServe NBFC</h3>
-                      <p>A loan origination demo where each decision can be traced back to its inputs.</p>
-                      <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
-                    </div>
-                  </a>
-                </article>
-                <article class="project project-battery" id="project-battery">
-                  <a class="project-link" href="work/battery.html">
-                    <div class="project-visual art-battery">
-                      <img loading="lazy" src="assets/editorial/battery.webp" alt="Battery limiter's Windows dashboard">
-                    </div>
-                    <div class="project-copy">
-                      <p class="eyebrow">REVERSE ENGINEERING · OPEN SOURCE</p>
-                      <h3>Battery Charge Limiter</h3>
-                      <p>Restoring a hardware charge cap on an HP Pavilion from Windows and Arch Linux.</p>
-                      <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
-                    </div>
-                  </a>
-                </article>
-                <article class="project project-first" id="project-first">
-                  <a class="project-link" href="work/first-principles.html">
-                    <div class="project-visual art-first">
-                      <img loading="lazy" src="assets/editorial/first-principles.webp" alt="First Principles workspace showing DSA practice categories">
-                    </div>
-                    <div class="project-copy">
-                      <p class="eyebrow">ENGINEERING EDUCATION · OPEN SOURCE</p>
-                      <h3>First Principles</h3>
-                      <p>DSA practice, system design, and interactive backend lessons in one local-first workspace.</p>
-                      <span class="project-open">Explore project <span aria-hidden="true">↗</span></span>
-                    </div>
-                  </a>
-                </article>
-              </div>
-            </div>
-            <div class="reel-steps" aria-hidden="true" hidden>
-              <span data-reel-step></span><span data-reel-step></span><span data-reel-step></span><span data-reel-step></span>
-            </div>
+          <div class="project-grid">
+            <article class="project project-elysia" id="project-elysia">
+              <a class="project-link" href="work/elysia.html">
+                <div class="project-visual art-elysia">
+                  <div class="orb-grid" aria-hidden="true"></div>
+                  <img loading="lazy" width="500" height="500" src="assets/editorial/elysia-orb.webp" alt="">
+                  <span class="art-caption">ELYSIA / ORB VISUALIZER</span>
+                  <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="project-copy">
+                  <p class="eyebrow">REAL-TIME VOICE · SOLO PROJECT</p>
+                  <h3>Elysia-AI</h3>
+                  <p>A desktop assistant that can hold a live conversation and use the machine it runs on.</p>
+                  <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            </article>
+            <article class="project project-nbfc" id="project-nbfc">
+              <a class="project-link" href="work/nbfc.html">
+                <div class="project-visual art-nbfc" aria-hidden="true">
+                  <div class="graph-sample">
+                    <span class="graph-node graph-intake">Application</span>
+                    <span class="graph-line"></span>
+                    <span class="graph-split"><span class="graph-node">KYC</span><span class="graph-node">Fraud checks</span></span>
+                    <span class="graph-line"></span>
+                    <span class="graph-node graph-decision">Underwriting <b>↳</b></span>
+                  </div>
+                  <span class="art-caption">FINSERVE / APPLICATION FLOW</span>
+                </div>
+                <div class="project-copy">
+                  <p class="eyebrow">MULTI-AGENT SYSTEM · TEAM PROJECT</p>
+                  <h3>FinServe NBFC</h3>
+                  <p>A loan origination demo where each decision can be traced back to its inputs.</p>
+                  <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            </article>
+            <article class="project project-battery" id="project-battery">
+              <a class="project-link" href="work/battery.html">
+                <div class="project-visual art-battery">
+                  <img loading="lazy" src="assets/editorial/battery.webp" alt="Battery limiter's Windows dashboard">
+                </div>
+                <div class="project-copy">
+                  <p class="eyebrow">REVERSE ENGINEERING · OPEN SOURCE</p>
+                  <h3>Battery Charge Limiter</h3>
+                  <p>Restoring a hardware charge cap on an HP Pavilion from Windows and Arch Linux.</p>
+                  <span class="project-open">Read case study <span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            </article>
+            <article class="project project-first" id="project-first">
+              <a class="project-link" href="work/first-principles.html">
+                <div class="project-visual art-first">
+                  <img loading="lazy" src="assets/editorial/first-principles.webp" alt="First Principles workspace showing DSA practice categories">
+                </div>
+                <div class="project-copy">
+                  <p class="eyebrow">ENGINEERING EDUCATION · OPEN SOURCE</p>
+                  <h3>First Principles</h3>
+                  <p>DSA practice, system design, and interactive backend lessons in one local-first workspace.</p>
+                  <span class="project-open">Explore project <span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            </article>
           </div>
         </div>
       </section>
